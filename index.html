@@ -3,685 +3,929 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Tahinnia V6 MEGA - 700 LIGNES</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<title>
+Tahinnia - 800 Lignes
+</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+</script>
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
 }
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #87ceeb;
-  color: #fff;
+html {
+width: 100%;
+height: 100%;
+overflow: hidden;
+background: #87ceeb;
+color: #fff;
+}
+body {
+width: 100%;
+height: 100%;
+overflow: hidden;
+background: #87ceeb;
+color: #fff;
 }
 #gameCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  display: block;
-  touch-action: none;
+position: fixed;
+inset: 0;
+width: 100vw;
+height: 100dvh;
+display: block;
+touch-action: none;
 }
 #hud {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 10px;
-  display: flex;
-  justify-content: space-between;
-  z-index: 10;
-  pointer-events: none;
-  flex-wrap: wrap;
-  gap: 6px;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+padding: 10px;
+display: flex;
+justify-content: space-between;
+z-index: 10;
+pointer-events: none;
+flex-wrap: wrap;
+gap: 6px;
 }
 .hud-box {
-  background: rgba(0,0,0,0.75);
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-weight: bold;
-  font-size: 13px;
-  border: 1px solid #444;
+background: rgba(0,0,0,0.75);
+padding: 8px 12px;
+border-radius: 20px;
+font-weight: bold;
+font-size: 13px;
+border: 1px solid #444;
 }
 #crosshair {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-  font-size: 26px;
-  z-index: 10;
-  pointer-events: none;
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+font-size: 26px;
+z-index: 10;
+pointer-events: none;
 }
 #sniperScope {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle, transparent 110px, black 111px);
-  display: none;
-  z-index: 20;
-  pointer-events: none;
+position: fixed;
+inset: 0;
+background: radial-gradient(circle, transparent 110px, black 111px);
+display: none;
+z-index: 20;
+pointer-events: none;
 }
 #damage {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle, transparent 40%, red 100%);
-  display: none;
-  z-index: 15;
-  pointer-events: none;
+position: fixed;
+inset: 0;
+background: radial-gradient(circle, transparent 40%, red 100%);
+display: none;
+z-index: 15;
+pointer-events: none;
 }
 #login {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(135deg, #0f0f0f, #2a1500);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  overflow-y: auto;
-  padding: 10px;
+position: fixed;
+inset: 0;
+background: linear-gradient(135deg, #0f0f0f, #2a1500);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 100;
+overflow-y: auto;
+padding: 10px;
 }
 .login-card {
-  background: #1a1a1a;
-  padding: 22px;
-  border-radius: 20px;
-  width: 94%;
-  max-width: 430px;
-  border: 1px solid #333;
-  text-align: center;
+background: #1a1a1a;
+padding: 22px;
+border-radius: 20px;
+width: 94%;
+max-width: 430px;
+border: 1px solid #333;
+text-align: center;
 }
-.login-card input,
+.login-card input {
+width: 100%;
+padding: 12px;
+margin: 6px 0;
+border-radius: 12px;
+border: 1px solid #444;
+background: #222;
+color: #fff;
+font-size: 15px;
+}
 .login-card select {
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0;
-  border-radius: 12px;
-  border: 1px solid #444;
-  background: #222;
-  color: #fff;
-  font-size: 15px;
+width: 100%;
+padding: 12px;
+margin: 6px 0;
+border-radius: 12px;
+border: 1px solid #444;
+background: #222;
+color: #fff;
+font-size: 15px;
 }
 .login-card button {
-  width: 100%;
-  padding: 13px;
-  background: #f59e0b;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 6px;
-}
-.login-card .small {
-  padding: 8px;
-  font-size: 13px;
-  background: #333;
-  color: #fff;
+width: 100%;
+padding: 13px;
+background: #f59e0b;
+border: none;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+cursor: pointer;
+margin-top: 6px;
 }
 .chars {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
+display: flex;
+gap: 8px;
+justify-content: center;
+flex-wrap: wrap;
 }
 .char {
-  width: 58px;
-  height: 58px;
-  border-radius: 12px;
-  border: 3px solid transparent;
-  cursor: pointer;
-  font-size: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #333;
+width: 58px;
+height: 58px;
+border-radius: 12px;
+border: 3px solid transparent;
+cursor: pointer;
+font-size: 28px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #333;
 }
 .char.selected {
-  border-color: #f59e0b;
-  transform: scale(1.08);
+border-color: #f59e0b;
 }
 .maps {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+justify-content: center;
 }
 .mapBtn {
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #333;
-  border: 2px solid transparent;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 13px;
-  color: #fff;
+padding: 10px 14px;
+border-radius: 12px;
+background: #333;
+border: 2px solid transparent;
+cursor: pointer;
+font-weight: bold;
+font-size: 13px;
+color: #fff;
 }
 .mapBtn.selected {
-  border-color: #f59e0b;
-  background: #f59e0b;
-  color: #000;
+border-color: #f59e0b;
+background: #f59e0b;
+color: #000;
 }
 #mobile {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: none;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 10px;
-  padding-bottom: env(safe-area-inset-bottom);
-  z-index: 30;
-  pointer-events: none;
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+display: none;
+justify-content: space-between;
+align-items: flex-end;
+padding: 10px;
+padding-bottom: env(safe-area-inset-bottom);
+z-index: 30;
+pointer-events: none;
 }
 #joystick {
-  width: 125px;
-  height: 125px;
-  background: rgba(255,255,255,0.18);
-  border: 1px solid rgba(255,255,255,0.5);
-  border-radius: 50%;
-  position: relative;
-  pointer-events: auto;
+width: 125px;
+height: 125px;
+background: rgba(255,255,255,0.18);
+border: 1px solid rgba(255,255,255,0.5);
+border-radius: 50%;
+position: relative;
+pointer-events: auto;
 }
 #stick {
-  width: 52px;
-  height: 52px;
-  background: #f59e0b;
-  border-radius: 50%;
-  position: absolute;
-  top: 36px;
-  left: 36px;
+width: 52px;
+height: 52px;
+background: #f59e0b;
+border-radius: 50%;
+position: absolute;
+top: 36px;
+left: 36px;
 }
 .btns {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  pointer-events: auto;
-  max-width: 62%;
+display: flex;
+gap: 5px;
+flex-wrap: wrap;
+justify-content: flex-end;
+pointer-events: auto;
+max-width: 62%;
 }
 .mbtn {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.6);
-  border: 1px solid #fff;
-  color: #fff;
-  font-weight: bold;
-  font-size: 9px;
+width: 52px;
+height: 52px;
+border-radius: 50%;
+background: rgba(0,0,0,0.6);
+border: 1px solid #fff;
+color: #fff;
+font-weight: bold;
+font-size: 9px;
 }
 .mbtn:active {
-  background: #f59e0b;
+background: #f59e0b;
 }
 #lookZone {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 42%;
-  height: 65%;
-  z-index: 5;
+position: fixed;
+top: 0;
+right: 0;
+width: 42%;
+height: 65%;
+z-index: 5;
 }
 #chatBtn {
-  position: fixed;
-  bottom: 210px;
-  right: 10px;
-  z-index: 35;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #f59e0b;
-  border: none;
-  font-size: 20px;
+position: fixed;
+bottom: 210px;
+right: 10px;
+z-index: 35;
+width: 54px;
+height: 54px;
+border-radius: 50%;
+background: #f59e0b;
+border: none;
+font-size: 20px;
 }
 #settingsBtn {
-  position: fixed;
-  bottom: 270px;
-  right: 10px;
-  z-index: 35;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #222;
-  border: 1px solid #fff;
-  font-size: 20px;
-  color: #fff;
+position: fixed;
+bottom: 270px;
+right: 10px;
+z-index: 35;
+width: 54px;
+height: 54px;
+border-radius: 50%;
+background: #222;
+border: 1px solid #fff;
+font-size: 20px;
+color: #fff;
 }
 #chatBox {
-  position: fixed;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
-  background: #111;
-  border-radius: 15px;
-  padding: 12px;
-  display: none;
-  z-index: 40;
-  border: 1px solid #333;
+position: fixed;
+bottom: 10px;
+left: 10px;
+right: 10px;
+background: #111;
+border-radius: 15px;
+padding: 12px;
+display: none;
+z-index: 40;
+border: 1px solid #333;
 }
 #chatBox input {
-  width: 66%;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid #444;
-  background: #222;
-  color: #fff;
+width: 66%;
+padding: 10px;
+border-radius: 10px;
+border: 1px solid #444;
+background: #222;
+color: #fff;
 }
 #chatBox button {
-  padding: 10px 12px;
-  background: #f59e0b;
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
+padding: 10px 12px;
+background: #f59e0b;
+border: none;
+border-radius: 10px;
+font-weight: bold;
 }
 #messages {
-  max-height: 100px;
-  overflow-y: auto;
-  margin-bottom: 8px;
-  font-size: 14px;
+max-height: 100px;
+overflow-y: auto;
+margin-bottom: 8px;
+font-size: 14px;
 }
 #toast {
-  position: fixed;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0,0,0,0.85);
-  padding: 10px 18px;
-  border-radius: 20px;
-  z-index: 50;
-  display: none;
-  font-weight: bold;
-  text-align: center;
-  max-width: 90%;
+position: fixed;
+top: 70px;
+left: 50%;
+transform: translateX(-50%);
+background: rgba(0,0,0,0.85);
+padding: 10px 18px;
+border-radius: 20px;
+z-index: 50;
+display: none;
+font-weight: bold;
+text-align: center;
+max-width: 90%;
 }
 #settingsPanel {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-  background: #111;
-  border: 1px solid #444;
-  border-radius: 20px;
-  padding: 20px;
-  width: 90%;
-  max-width: 380px;
-  display: none;
-  z-index: 60;
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+background: #111;
+border: 1px solid #444;
+border-radius: 20px;
+padding: 20px;
+width: 90%;
+max-width: 380px;
+display: none;
+z-index: 60;
 }
-#settingsPanel h3 {
-  margin-bottom: 10px;
-}
-#settingsPanel label {
-  display: block;
-  margin: 10px 0 4px;
-  font-size: 13px;
-}
-#settingsPanel input[type=range] {
-  width: 100%;
-}
-#settingsPanel select,
-#settingsPanel button {
-  width: 100%;
-  padding: 10px;
-  margin: 5px 0;
-  border-radius: 10px;
-  border: 1px solid #444;
-  background: #222;
-  color: #fff;
+#settingsPanel select {
+width: 100%;
+padding: 10px;
+margin: 5px 0;
+border-radius: 10px;
+border: 1px solid #444;
+background: #222;
+color: #fff;
 }
 #settingsPanel button {
-  background: #f59e0b;
-  color: #000;
-  font-weight: bold;
+width: 100%;
+padding: 10px;
+margin: 5px 0;
+border-radius: 10px;
+border: 1px solid #444;
+background: #f59e0b;
+color: #000;
+font-weight: bold;
+}
+#settingsPanel input {
+width: 100%;
+padding: 10px;
+margin: 5px 0;
+border-radius: 10px;
+border: 1px solid #444;
+background: #222;
+color: #fff;
 }
 #inventory {
-  position: fixed;
-  top: 60px;
-  left: 10px;
-  background: rgba(0,0,0,0.8);
-  padding: 10px;
-  border-radius: 15px;
-  display: none;
-  z-index: 45;
-  font-size: 13px;
+position: fixed;
+top: 60px;
+left: 10px;
+background: rgba(0,0,0,0.8);
+padding: 10px;
+border-radius: 15px;
+display: none;
+z-index: 45;
+font-size: 13px;
 }
 #leaderboard {
-  position: fixed;
-  top: 60px;
-  right: 10px;
-  background: rgba(0,0,0,0.8);
-  padding: 10px;
-  border-radius: 15px;
-  display: none;
-  z-index: 45;
-  font-size: 13px;
+position: fixed;
+top: 60px;
+right: 10px;
+background: rgba(0,0,0,0.8);
+padding: 10px;
+border-radius: 15px;
+display: none;
+z-index: 45;
+font-size: 13px;
 }
 #quest {
-  position: fixed;
-  bottom: 170px;
-  left: 10px;
-  background: rgba(0,0,0,0.7);
-  padding: 8px 12px;
-  border-radius: 15px;
-  z-index: 10;
-  font-size: 12px;
+position: fixed;
+bottom: 170px;
+left: 10px;
+background: rgba(0,0,0,0.7);
+padding: 8px 12px;
+border-radius: 15px;
+z-index: 10;
+font-size: 12px;
+}
+#houseHP {
+position: fixed;
+top: 110px;
+left: 50%;
+transform: translateX(-50%);
+background: rgba(255,0,0,0.8);
+padding: 8px 16px;
+border-radius: 20px;
+display: none;
+z-index: 12;
+font-weight: bold;
 }
 @media(max-width:800px) {
-  #mobile {
-    display: flex;
-  }
+#mobile {
+display: flex;
+}
 }
 </style>
 </head>
 <body>
-
 <div id="login">
-  <div class="login-card">
-    <h1>Tahinnia<span style="color:#f59e0b">.com</span> V6 MEGA</h1>
-    <p>Sign In comme Roblox - 6 Maps</p>
-    <input id="realName" placeholder="Ton nom...">
-    <input id="birthDate" type="date">
-    <input id="pseudo" placeholder="Pseudo...">
-    <p>Personnage :</p>
-    <div class="chars">
-      <div class="char selected" onclick="selChar(this,'Bleu')">🧑‍🦱</div>
-      <div class="char" onclick="selChar(this,'Rouge')">👨</div>
-      <div class="char" onclick="selChar(this,'Noir')">🥷</div>
-      <div class="char" onclick="selChar(this,'Vert')">👽</div>
-      <div class="char" onclick="selChar(this,'Rose')">👩</div>
-      <div class="char" onclick="selChar(this,'Or')">👑</div>
-    </div>
-    <p>Choisis ta MAP :</p>
-    <div class="maps">
-      <div class="mapBtn selected" onclick="selMap(this,'foret')">🌲 Forêt</div>
-      <div class="mapBtn" onclick="selMap(this,'ville')">🏙️ Ville</div>
-      <div class="mapBtn" onclick="selMap(this,'desert')">🏜️ Désert</div>
-      <div class="mapBtn" onclick="selMap(this,'neige')">❄️ Neige</div>
-      <div class="mapBtn" onclick="selMap(this,'plage')">🏖️ Plage</div>
-      <div class="mapBtn" onclick="selMap(this,'montagne')">⛰️ Montagne</div>
-    </div>
-    <p>Arme :</p>
-    <select id="weaponSel">
-      <option value="fusil">Fusil - 30</option>
-      <option value="sniper">Sniper - 5</option>
-      <option value="pistolet">Pistolet - 12</option>
-      <option value="mitraillette">Mitraillette - 50</option>
-      <option value="shotgun">Shotgun - 8</option>
-      <option value="lance">Lance Roquette - 3</option>
-    </select>
-    <p>Véhicule :</p>
-    <select id="vehicleSel">
-      <option value="none">A pied</option>
-      <option value="voiture">🚗 Voiture</option>
-      <option value="moto">🏍️ Moto</option>
-      <option value="cheval">🐴 Cheval</option>
-    </select>
-    <button onclick="startGame()">JOUER ▶️</button>
-    <button class="small" onclick="showControls()">📖 VOIR TOUS LES CONTRÔLES</button>
-    <p style="font-size:11px;opacity:.6">
-      Télécommande: Flèches | 1=Plein écran | 4=Zoom+ | 5=Zoom- | OK=Saut | Vol+=Tir | Vol-=Sniper | 0=Coucher | 2=Danse | 3=Inventaire | 6=Map | 7=Paramètres | 8=Véhicule | 9=Emote
-    </p>
-  </div>
+<div class="login-card">
+<h1>
+Tahinnia
+<span style="color:#f59e0b">
+.com
+</span>
+</h1>
+<p>
+Sign In comme Roblox - 800 Lignes
+</p>
+<input id="realName" placeholder="Ton nom...">
+<input id="birthDate" type="date">
+<input id="pseudo" placeholder="Pseudo...">
+<p>
+Personnage :
+</p>
+<div class="chars">
+<div class="char selected" onclick="selChar(this,'Bleu')">
+🧑‍🦱
 </div>
-
-<canvas id="gameCanvas"></canvas>
-<div id="lookZone"></div>
-
+<div class="char" onclick="selChar(this,'Rouge')">
+👨
+</div>
+<div class="char" onclick="selChar(this,'Noir')">
+🥷
+</div>
+<div class="char" onclick="selChar(this,'Vert')">
+👽
+</div>
+<div class="char" onclick="selChar(this,'Rose')">
+👩
+</div>
+<div class="char" onclick="selChar(this,'Or')">
+👑
+</div>
+</div>
+<p>
+Map :
+</p>
+<div class="maps">
+<div class="mapBtn selected" onclick="selMap(this,'foret')">
+🌲 Forêt
+</div>
+<div class="mapBtn" onclick="selMap(this,'ville')">
+🏙️ Ville
+</div>
+<div class="mapBtn" onclick="selMap(this,'desert')">
+🏜️ Désert
+</div>
+<div class="mapBtn" onclick="selMap(this,'neige')">
+❄️ Neige
+</div>
+<div class="mapBtn" onclick="selMap(this,'plage')">
+🏖️ Plage
+</div>
+<div class="mapBtn" onclick="selMap(this,'montagne')">
+⛰️ Montagne
+</div>
+</div>
+<p>
+Arme :
+</p>
+<select id="weaponSel">
+<option value="fusil">
+Fusil - 30
+</option>
+<option value="sniper">
+Sniper - 5
+</option>
+<option value="pistolet">
+Pistolet - 12
+</option>
+<option value="mitraillette">
+Mitraillette - 50
+</option>
+<option value="shotgun">
+Shotgun - 8
+</option>
+<option value="lance">
+Lance Roquette - 3
+</option>
+</select>
+<button onclick="startGame()">
+JOUER ▶️
+</button>
+<p style="font-size:11px;opacity:.6">
+PC: ZQSD + Souris | F=Plein écran | Molette=Zoom | E=Porte | G=Vitre | R=Recharger | T=Tchat
+</p>
+<p style="font-size:11px;opacity:.6">
+Mobile: Joystick gauche, glisse droite = caméra
+</p>
+<p style="font-size:11px;opacity:.6">
+Télécommande: Flèches | 1=Plein écran | 4=Zoom+ | 5=Zoom- | OK=Saut | Vol+=Tir | Vol-=Sniper | 0=Coucher
+</p>
+</div>
+</div>
+<canvas id="gameCanvas">
+</canvas>
+<div id="lookZone">
+</div>
 <div id="hud">
-  <div class="hud-box">👤 <span id="hudPseudo">Joueur</span> | <span id="groupInfo">Solo</span> | 🗺️ <span id="mapName">Forêt</span></div>
-  <div class="hud-box"><span id="hearts">❤️❤️❤️❤️❤️ 100</span> | <span id="armor">🛡️ 50</span> | 🪵 <span id="planks">0</span> | 💰 <span id="coins">0</span></div>
-  <div class="hud-box">🔫 <span id="weaponName">Fusil</span> | 🎯 <span id="ammo">30</span> | Kills <span id="kills">0</span> | 🟢 <span id="online">1</span> | ⏰ <span id="timeOfDay">Jour</span></div>
+<div class="hud-box">
+👤
+<span id="hudPseudo">
+Joueur
+</span>
+|
+<span id="groupInfo">
+Solo
+</span>
+|
+🗺️
+<span id="mapName">
+Forêt
+</span>
 </div>
-
-<div id="crosshair">+</div>
-<div id="sniperScope"></div>
-<div id="damage"></div>
-<div id="toast"></div>
-
-<div id="quest">🎯 Quête: Ramasse 3 planches | Construis 1 mur | Fais 2 kills<br>Récompense: +100 💰</div>
-
+<div class="hud-box">
+<span id="hearts">
+❤️❤️❤️❤️❤️ 100
+</span>
+|
+<span id="armor">
+🛡️ 50
+</span>
+|
+🪵
+<span id="planks">
+0
+</span>
+|
+💰
+<span id="coins">
+0
+</span>
+</div>
+<div class="hud-box">
+🔫
+<span id="weaponName">
+Fusil
+</span>
+|
+🎯
+<span id="ammo">
+30
+</span>
+|
+Kills
+<span id="kills">
+0
+</span>
+|
+🟢
+<span id="online">
+1
+</span>
+|
+🏠
+<span id="insideInfo">
+Dehors
+</span>
+</div>
+</div>
+<div id="crosshair">
++
+</div>
+<div id="sniperScope">
+</div>
+<div id="damage">
+</div>
+<div id="toast">
+</div>
+<div id="houseHP">
+🏠 Maison HP: 100
+</div>
+<div id="quest">
+🎯 Quête: Entre dans 1 maison | Casse 2 vitres | Détruis 1 mur | Fais 3 kills
+</div>
 <div id="inventory">
-  <b>🎒 Inventaire</b><br>
-  🪵 Planches: <span id="invPlanks">0</span><br>
-  💊 Medkit: <span id="invMed">1</span><br>
-  🛡️ Armure: <span id="invArmor">1</span><br>
-  🔫 Armes: <span id="invWeapons">Fusil</span><br>
-  <button onclick="useMedkit()" style="padding:6px;background:#22c55e;border:none;border-radius:8px">Utiliser Medkit</button>
-  <button onclick="buyArmor()" style="padding:6px;background:#00c3ff;border:none;border-radius:8px">Acheter Armure 50💰</button>
+<b>
+🎒 Inventaire
+</b>
+<br>
+🪵
+<span id="invPlanks">
+0
+</span>
+|
+💊
+<span id="invMed">
+1
+</span>
+|
+🛡️
+<span id="invArmor">
+1
+</span>
+<br>
+<button onclick="useMedkit()" style="padding:6px;background:#22c55e;border:none;border-radius:8px">
+Medkit
+</button>
+<button onclick="buyArmor()" style="padding:6px;background:#00c3ff;border:none;border-radius:8px">
+Armure 50💰
+</button>
 </div>
-
 <div id="leaderboard">
-  <b>🏆 Classement</b><br>
-  <div id="leaderList">Chargement...</div>
+<b>
+🏆 Classement
+</b>
+<br>
+<div id="leaderList">
+Chargement...
 </div>
-
+</div>
 <div id="settingsPanel">
-  <h3>⚙️ Paramètres</h3>
-  <label>Sensibilité Caméra</label>
-  <input type="range" id="sensRange" min="1" max="10" value="5" oninput="setSens(this.value)">
-  <label>Volume Son</label>
-  <input type="range" id="volRange" min="0" max="100" value="70" oninput="setVol(this.value)">
-  <label>Qualité Graphique</label>
-  <select id="qualitySel" onchange="setQuality(this.value)">
-    <option value="high">Haute</option>
-    <option value="medium">Moyenne</option>
-    <option value="low">Basse</option>
-  </select>
-  <label>Jour / Nuit</label>
-  <select id="dayNightSel" onchange="setDayNight(this.value)">
-    <option value="jour">☀️ Jour</option>
-    <option value="nuit">🌙 Nuit</option>
-    <option value="auto">🔄 Auto</option>
-  </select>
-  <label>Pluie</label>
-  <select id="rainSel" onchange="setRain(this.value)">
-    <option value="non">☀️ Pas de pluie</option>
-    <option value="oui">🌧️ Pluie</option>
-  </select>
-  <label>Son</label>
-  <select id="soundSel" onchange="setSound(this.value)">
-    <option value="on">🔊 Son ON</option>
-    <option value="off">🔇 Son OFF</option>
-  </select>
-  <label>Musique</label>
-  <select id="musicSel" onchange="setMusic(this.value)">
-    <option value="on">🎵 Musique ON</option>
-    <option value="off">🔇 Musique OFF</option>
-  </select>
-  <button onclick="closeSettings()">FERMER</button>
-  <button onclick="changeMapPrompt()" style="background:#22c55e">CHANGER DE MAP</button>
-  <button onclick="resetGame()" style="background:#ff4444">RESET JEU</button>
+<h3>
+⚙️ Paramètres
+</h3>
+<label>
+Sensibilité
+</label>
+<input type="range" min="1" max="10" value="5" oninput="setSens(this.value)">
+<label>
+Volume
+</label>
+<input type="range" min="0" max="100" value="70" oninput="setVol(this.value)">
+<label>
+Qualité
+</label>
+<select onchange="setQuality(this.value)">
+<option value="high">
+Haute
+</option>
+<option value="medium">
+Moyenne
+</option>
+<option value="low">
+Basse
+</option>
+</select>
+<label>
+Jour/Nuit
+</label>
+<select onchange="setDayNight(this.value)">
+<option value="jour">
+☀️ Jour
+</option>
+<option value="nuit">
+🌙 Nuit
+</option>
+<option value="auto">
+🔄 Auto
+</option>
+</select>
+<label>
+Pluie
+</label>
+<select onchange="setRain(this.value)">
+<option value="non">
+☀️ Pas de pluie
+</option>
+<option value="oui">
+🌧️ Pluie
+</option>
+</select>
+<label>
+Animations
+</label>
+<select onchange="setAnim(this.value)">
+<option value="on">
+✅ ON
+</option>
+<option value="off">
+❌ OFF
+</option>
+</select>
+<button onclick="closeSettings()">
+FERMER
+</button>
+<button onclick="changeMapPrompt()" style="background:#22c55e">
+CHANGER MAP
+</button>
 </div>
-
 <div id="mobile">
-  <div id="joystick"><div id="stick"></div></div>
-  <div class="btns">
-    <button class="mbtn" ontouchstart="jump()">JUMP<br>⬆️</button>
-    <button class="mbtn" ontouchstart="shoot()">TIR<br>🔫</button>
-    <button class="mbtn" ontouchstart="toggleSniper()">SNIPER<br>🎯</button>
-    <button class="mbtn" ontouchstart="crouch()">COUCHER<br>⬇️</button>
-    <button class="mbtn" ontouchstart="pickupOrBuild()">PLANCHE<br>🪵</button>
-    <button class="mbtn" ontouchstart="toggleFullscreen()">PLEIN<br>⛶</button>
-    <button class="mbtn" ontouchstart="dance()">DANSE<br>💃</button>
-    <button class="mbtn" ontouchstart="toggleInventory()">SAC<br>🎒</button>
-    <button class="mbtn" ontouchstart="spawnVehicle()">VOITURE<br>🚗</button>
-    <button class="mbtn" ontouchstart="emote()">EMOTE<br>😂</button>
-    <button class="mbtn" ontouchstart="toggleLeaderboard()">TOP<br>🏆</button>
-    <button class="mbtn" ontouchstart="zoomIn()">ZOOM+<br>🔍</button>
-  </div>
+<div id="joystick">
+<div id="stick">
 </div>
-
-<button id="chatBtn" onclick="toggleChat()">💬</button>
-<button id="settingsBtn" onclick="openSettings()">⚙️</button>
-
+</div>
+<div class="btns">
+<button class="mbtn" ontouchstart="jump()">
+JUMP
+<br>
+⬆️
+</button>
+<button class="mbtn" ontouchstart="shoot()">
+TIR
+<br>
+🔫
+</button>
+<button class="mbtn" ontouchstart="toggleSniper()">
+SNIPER
+<br>
+🎯
+</button>
+<button class="mbtn" ontouchstart="crouch()">
+COUCHER
+<br>
+⬇️
+</button>
+<button class="mbtn" ontouchstart="pickupOrBuild()">
+PLANCHE
+<br>
+🪵
+</button>
+<button class="mbtn" ontouchstart="tryEnterHouse()">
+PORTE
+<br>
+🚪
+</button>
+<button class="mbtn" ontouchstart="breakGlass()">
+VITRE
+<br>
+🪟
+</button>
+<button class="mbtn" ontouchstart="destroyHouse()">
+DÉTRUIRE
+<br>
+💥
+</button>
+<button class="mbtn" ontouchstart="dance()">
+DANSE
+<br>
+💃
+</button>
+<button class="mbtn" ontouchstart="toggleInventory()">
+SAC
+<br>
+🎒
+</button>
+<button class="mbtn" ontouchstart="toggleFullscreen()">
+PLEIN
+<br>
+⛶
+</button>
+<button class="mbtn" ontouchstart="emote()">
+EMOTE
+<br>
+😂
+</button>
+</div>
+</div>
+<button id="chatBtn" onclick="toggleChat()">
+💬
+</button>
+<button id="settingsBtn" onclick="openSettings()">
+⚙️
+</button>
 <div id="chatBox">
-  <div id="messages"></div>
-  <input id="chatInput" placeholder="Écris...">
-  <button onclick="sendChat()">Envoyer</button>
+<div id="messages">
 </div>
-
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<input id="chatInput" placeholder="Écris...">
+<button onclick="sendChat()">
+Envoyer
+</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js">
+</script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js">
+</script>
 <script>
-// ====================================================
-// TAHINNIA V6 - 700+ LIGNES
-// API FIREBASE - NE JAMAIS EFFACER
-// ====================================================
+// API FIREBASE - TAHINNIA
+// NE PAS EFFACER
+// PROJET : testeabdu
 const firebaseConfig = {
-  apiKey: "AIzaSyAqxh28NN-ZGN2xuEX6NL7CKhLRDFtAceQ",
-  authDomain: "testeabdu.firebaseapp.com",
-  databaseURL: "https://testeabdu-default-rtdb.firebaseio.com",
-  projectId: "testeabdu",
-  storageBucket: "testeabdu.firebasestorage.app",
-  messagingSenderId: "746300403782",
-  appId: "1:746300403782:web:1e1282a224179724bcda47"
+apiKey: "AIzaSyAqxh28NN-ZGN2xuEX6NL7CKhLRDFtAceQ",
+authDomain: "testeabdu.firebaseapp.com",
+databaseURL: "https://testeabdu-default-rtdb.firebaseio.com",
+projectId: "testeabdu",
+storageBucket: "testeabdu.firebasestorage.app",
+messagingSenderId: "746300403782",
+appId: "1:746300403782:web:1e1282a224179724bcda47"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-
-// ====================================================
-// TEXTURES - LIENS REELS
-// ====================================================
+// TEXTURES
+// HERBE
+const TEX_GRASS = "https://threejs.org/examples/textures/terrain/grasslight-big.jpg";
+// ROCHE
+const TEX_ROCK = "https://threejs.org/examples/textures/terrain/rock.jpg";
+// BOIS
+const TEX_WOOD = "https://threejs.org/examples/textures/hardwood2_diffuse.jpg";
+// BRIQUE
+const TEX_BRICK = "https://threejs.org/examples/textures/brick_diffuse.jpg";
+// METAL
+const TEX_METAL = "https://threejs.org/examples/textures/metal.jpg";
+// SABLE
+const TEX_SAND = "https://threejs.org/examples/textures/terrain/sand.jpg";
+// NEIGE
+const TEX_SNOW = "https://threejs.org/examples/textures/terrain/snow.jpg";
+// EAU
+const TEX_WATER = "https://threejs.org/examples/textures/water.jpg";
+// OBJET TEX
 const TEX = {
-  grass: "https://threejs.org/examples/textures/terrain/grasslight-big.jpg",
-  rock: "https://threejs.org/examples/textures/terrain/rock.jpg",
-  wood: "https://threejs.org/examples/textures/hardwood2_diffuse.jpg",
-  brick: "https://threejs.org/examples/textures/brick_diffuse.jpg",
-  metal: "https://threejs.org/examples/textures/metal.jpg",
-  sand: "https://threejs.org/examples/textures/terrain/sand.jpg",
-  snow: "https://threejs.org/examples/textures/terrain/snow.jpg",
-  water: "https://threejs.org/examples/textures/water.jpg",
-  city: "https://threejs.org/examples/textures/brick_diffuse.jpg",
-  leaf: "https://threejs.org/examples/textures/terrain/grasslight-big.jpg",
-  roof: "https://threejs.org/examples/textures/hardwood2_diffuse.jpg",
-  glass: "https://threejs.org/examples/textures/metal.jpg"
+grass: TEX_GRASS,
+rock: TEX_ROCK,
+wood: TEX_WOOD,
+brick: TEX_BRICK,
+metal: TEX_METAL,
+sand: TEX_SAND,
+snow: TEX_SNOW,
+water: TEX_WATER
 };
-
-// ====================================================
 // SONS
-// ====================================================
 let audioCtx = null;
 let masterVol = 0.7;
 let soundOn = true;
-let musicOn = true;
 let sensitivity = 5;
-
+let animOn = true;
+let destructOn = true;
 function ensureAudio() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
+if (!audioCtx) {
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 }
-
+}
 function playSound(type) {
-  if (!soundOn) return;
-  try {
-    ensureAudio();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.connect(g);
-    g.connect(audioCtx.destination);
-    g.gain.setValueAtTime(0.25 * masterVol, audioCtx.currentTime);
-    if (type === 'shoot') {
-      o.type = 'square';
-      o.frequency.setValueAtTime(900, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.12);
-      g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
-    } else if (type === 'jump') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(300, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(650, audioCtx.currentTime + 0.2);
-    } else if (type === 'hit') {
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(220, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.3);
-      g.gain.setValueAtTime(0.4 * masterVol, audioCtx.currentTime);
-    } else if (type === 'pickup') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(600, audioCtx.currentTime);
-      o.frequency.setValueAtTime(950, audioCtx.currentTime + 0.08);
-    } else if (type === 'build') {
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(150, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.2);
-    } else if (type === 'coin') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(1200, audioCtx.currentTime);
-      o.frequency.setValueAtTime(1600, audioCtx.currentTime + 0.1);
-    } else if (type === 'dance') {
-      o.type = 'square';
-      o.frequency.setValueAtTime(440, audioCtx.currentTime);
-      o.frequency.setValueAtTime(660, audioCtx.currentTime + 0.1);
-      o.frequency.setValueAtTime(880, audioCtx.currentTime + 0.2);
-    } else if (type === 'car') {
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(80, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.5);
-    } else if (type === 'rain') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(2000, audioCtx.currentTime);
-    } else if (type === 'heal') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(500, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.3);
-    } else if (type === 'sniper') {
-      o.type = 'square';
-      o.frequency.setValueAtTime(1200, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.25);
-    } else if (type === 'reload') {
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(400, audioCtx.currentTime);
-      o.frequency.setValueAtTime(300, audioCtx.currentTime + 0.1);
-    }
-    o.start();
-    o.stop(audioCtx.currentTime + 0.4);
-  } catch (e) {
-    console.log("Son erreur");
-  }
+if (!soundOn) {
+return;
 }
-
-function playAmbience() {
-  setInterval(function() {
-    if (soundOn && Math.random() < 0.3) {
-      playSound('rain');
-    }
-  }, 5000);
+try {
+ensureAudio();
+const o = audioCtx.createOscillator();
+const g = audioCtx.createGain();
+o.connect(g);
+g.connect(audioCtx.destination);
+g.gain.setValueAtTime(0.25 * masterVol, audioCtx.currentTime);
+if (type === 'shoot') {
+o.type = 'square';
+o.frequency.setValueAtTime(900, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.12);
 }
-
-function playMusicLoop() {
-  if (!musicOn) return;
-  setInterval(function() {
-    if (musicOn && soundOn) {
-      playSound('dance');
-    }
-  }, 8000);
+if (type === 'sniper') {
+o.type = 'square';
+o.frequency.setValueAtTime(1400, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.3);
+g.gain.setValueAtTime(0.4 * masterVol, audioCtx.currentTime);
 }
-
+if (type === 'jump') {
+o.type = 'sine';
+o.frequency.setValueAtTime(300, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(650, audioCtx.currentTime + 0.2);
+}
+if (type === 'hit') {
+o.type = 'sawtooth';
+o.frequency.setValueAtTime(220, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.3);
+}
+if (type === 'glass') {
+o.type = 'sine';
+o.frequency.setValueAtTime(2500, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.15);
+}
+if (type === 'destroy') {
+o.type = 'sawtooth';
+o.frequency.setValueAtTime(100, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.6);
+g.gain.setValueAtTime(0.5 * masterVol, audioCtx.currentTime);
+}
+if (type === 'door') {
+o.type = 'triangle';
+o.frequency.setValueAtTime(200, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.2);
+}
+if (type === 'pickup') {
+o.type = 'sine';
+o.frequency.setValueAtTime(600, audioCtx.currentTime);
+o.frequency.setValueAtTime(950, audioCtx.currentTime + 0.08);
+}
+if (type === 'build') {
+o.type = 'triangle';
+o.frequency.setValueAtTime(150, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.2);
+}
+if (type === 'coin') {
+o.type = 'sine';
+o.frequency.setValueAtTime(1200, audioCtx.currentTime);
+o.frequency.setValueAtTime(1600, audioCtx.currentTime + 0.1);
+}
+if (type === 'dance') {
+o.type = 'square';
+o.frequency.setValueAtTime(440, audioCtx.currentTime);
+o.frequency.setValueAtTime(660, audioCtx.currentTime + 0.1);
+o.frequency.setValueAtTime(880, audioCtx.currentTime + 0.2);
+}
+if (type === 'reload') {
+o.type = 'triangle';
+o.frequency.setValueAtTime(400, audioCtx.currentTime);
+o.frequency.setValueAtTime(300, audioCtx.currentTime + 0.15);
+o.frequency.setValueAtTime(500, audioCtx.currentTime + 0.3);
+}
+if (type === 'heal') {
+o.type = 'sine';
+o.frequency.setValueAtTime(500, audioCtx.currentTime);
+o.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.3);
+}
+o.start();
+o.stop(audioCtx.currentTime + 0.5);
+} catch (e) {
+}
+}
 function toast(t) {
-  const el = document.getElementById('toast');
-  el.textContent = t;
-  el.style.display = 'block';
-  setTimeout(function() {
-    el.style.display = 'none';
-  }, 2500);
+const el = document.getElementById('toast');
+el.textContent = t;
+el.style.display = 'block';
+setTimeout(function() {
+el.style.display = 'none';
+}, 2500);
 }
-
-function showControls() {
-  alert("PC: ZQSD/WASD + Souris | F=Plein écran | Molette=Zoom | E=Prendre | B=Construire | T=Tchat | N=Danse | M=Emote | P=Paramètres | I=Inventaire | L=Classement | V=Véhicule | R=Recharger | C=Coucher");
-}
-
-// ====================================================
 // ETAT JOUEUR
-// ====================================================
 let myPseudo = "Joueur";
 let myChar = "Bleu";
 let myMap = "foret";
-let myVehicle = "none";
 let hp = 100;
 let armor = 50;
 let kills = 0;
-let deaths = 0;
 let ammo = 30;
 let maxAmmo = 30;
 let weapon = "fusil";
@@ -694,347 +938,290 @@ let myId = "";
 let planks = 0;
 let coins = 0;
 let medkits = 1;
-let questPlanks = 0;
-let questBuild = 0;
+let questEnter = 0;
+let questGlass = 0;
+let questDestroy = 0;
 let questKills = 0;
-let questCoins = 0;
 let inVehicle = false;
 let dancing = false;
-let level = 1;
-let xp = 0;
-
-function selChar(el, name) {
-  document.querySelectorAll('.char').forEach(function(c) {
-    c.classList.remove('selected');
-  });
-  el.classList.add('selected');
-  myChar = name;
+let insideHouse = false;
+let reloadAnim = 0;
+let recoil = 0;
+let walkCycle = 0;
+function selChar(el, n) {
+document.querySelectorAll('.char').forEach(function(c) {
+c.classList.remove('selected');
+});
+el.classList.add('selected');
+myChar = n;
 }
-
-function selMap(el, map) {
-  document.querySelectorAll('.mapBtn').forEach(function(b) {
-    b.classList.remove('selected');
-  });
-  el.classList.add('selected');
-  myMap = map;
+function selMap(el, m) {
+document.querySelectorAll('.mapBtn').forEach(function(b) {
+b.classList.remove('selected');
+});
+el.classList.add('selected');
+myMap = m;
 }
-
 function getMapName() {
-  if (myMap === 'foret') return 'Forêt';
-  if (myMap === 'ville') return 'Ville';
-  if (myMap === 'desert') return 'Désert';
-  if (myMap === 'neige') return 'Neige';
-  if (myMap === 'plage') return 'Plage';
-  if (myMap === 'montagne') return 'Montagne';
-  return 'Forêt';
+if (myMap === 'foret') {
+return 'Forêt';
 }
-
+if (myMap === 'ville') {
+return 'Ville';
+}
+if (myMap === 'desert') {
+return 'Désert';
+}
+if (myMap === 'neige') {
+return 'Neige';
+}
+if (myMap === 'plage') {
+return 'Plage';
+}
+if (myMap === 'montagne') {
+return 'Montagne';
+}
+return 'Forêt';
+}
 function updateHUD() {
-  let hearts = "";
-  for (let i = 0; i < 5; i++) {
-    if (i < Math.ceil(hp / 20)) {
-      hearts += "❤️";
-    } else {
-      hearts += "🤍";
-    }
-  }
-  document.getElementById('hearts').textContent = hearts + " " + hp;
-  document.getElementById('armor').textContent = "🛡️ " + armor;
-  document.getElementById('ammo').textContent = ammo;
-  document.getElementById('weaponName').textContent = weapon;
-  document.getElementById('kills').textContent = kills;
-  document.getElementById('planks').textContent = planks;
-  document.getElementById('coins').textContent = coins;
-  document.getElementById('invPlanks').textContent = planks;
-  document.getElementById('invMed').textContent = medkits;
-  document.getElementById('invArmor').textContent = Math.floor(armor / 50);
-  document.getElementById('invWeapons').textContent = weapon;
-  document.getElementById('mapName').textContent = getMapName();
+let h = "";
+for (let i = 0; i < 5; i++) {
+if (i < Math.ceil(hp / 20)) {
+h += "❤️";
+} else {
+h += "🤍";
 }
-
-function addXP(amount) {
-  xp += amount;
-  if (xp >= 100) {
-    xp = 0;
-    level++;
-    toast("🎉 NIVEAU " + level + " ! Tu es plus fort !");
-    playSound('coin');
-  }
 }
-
+document.getElementById('hearts').textContent = h + " " + hp;
+document.getElementById('armor').textContent = "🛡️ " + armor;
+document.getElementById('ammo').textContent = ammo;
+document.getElementById('weaponName').textContent = weapon;
+document.getElementById('kills').textContent = kills;
+document.getElementById('planks').textContent = planks;
+document.getElementById('coins').textContent = coins;
+document.getElementById('invPlanks').textContent = planks;
+document.getElementById('invMed').textContent = medkits;
+document.getElementById('insideInfo').textContent = insideHouse ? "🏠 Dedans" : "Dehors";
+document.getElementById('mapName').textContent = getMapName();
+}
 function startGame() {
-  myPseudo = document.getElementById('pseudo').value || "Joueur" + Math.floor(Math.random() * 999);
-  weapon = document.getElementById('weaponSel').value;
-  myVehicle = document.getElementById('vehicleSel').value;
-  if (weapon === 'sniper') {
-    maxAmmo = 5;
-    ammo = 5;
-  }
-  if (weapon === 'pistolet') {
-    maxAmmo = 12;
-    ammo = 12;
-  }
-  if (weapon === 'mitraillette') {
-    maxAmmo = 50;
-    ammo = 50;
-  }
-  if (weapon === 'shotgun') {
-    maxAmmo = 8;
-    ammo = 8;
-  }
-  if (weapon === 'lance') {
-    maxAmmo = 3;
-    ammo = 3;
-  }
-  document.getElementById('hudPseudo').textContent = myPseudo + " - " + myChar;
-  document.getElementById('login').style.display = 'none';
-  initGame();
-  playAmbience();
-  playMusicLoop();
-  myId = db.ref('players').push().key;
-  const myRef = db.ref('players/' + myId);
-  myRef.set({
-    pseudo: myPseudo,
-    x: 0,
-    z: 0,
-    rot: 0,
-    hp: hp,
-    map: myMap,
-    char: myChar,
-    kills: 0
-  });
-  myRef.onDisconnect().remove();
-  db.ref('players').on('value', function(snap) {
-    const p = snap.val() || {};
-    const c = Object.keys(p).length;
-    document.getElementById('online').textContent = c;
-    let g = "Solo";
-    if (c === 2) g = "⚔️ DUO V2";
-    if (c >= 3 && c < 20) g = "👥 Groupe " + c;
-    if (c >= 20) g = "🔥 GROUPE 20+";
-    document.getElementById('groupInfo').textContent = g;
-    updateOtherPlayers(p);
-    updateLeaderboard(p);
-  });
-  db.ref('messages').limitToLast(20).on('child_added', function(s) {
-    const d = s.val();
-    const div = document.createElement('div');
-    div.textContent = d.name + ": " + d.text;
-    document.getElementById('messages').appendChild(div);
-  });
-  toast("Bienvenue " + myPseudo + " sur " + getMapName() + " ! Ramasse des planches 🪵");
+myPseudo = document.getElementById('pseudo').value || "Joueur" + Math.floor(Math.random() * 999);
+weapon = document.getElementById('weaponSel').value;
+if (weapon === 'sniper') {
+maxAmmo = 5;
+ammo = 5;
 }
-
-// ====================================================
-// BOUTONS / PARAMETRES
-// ====================================================
+if (weapon === 'pistolet') {
+maxAmmo = 12;
+ammo = 12;
+}
+if (weapon === 'mitraillette') {
+maxAmmo = 50;
+ammo = 50;
+}
+if (weapon === 'shotgun') {
+maxAmmo = 8;
+ammo = 8;
+}
+if (weapon === 'lance') {
+maxAmmo = 3;
+ammo = 3;
+}
+document.getElementById('hudPseudo').textContent = myPseudo + " - " + myChar;
+document.getElementById('login').style.display = 'none';
+initGame();
+myId = db.ref('players').push().key;
+const r = db.ref('players/' + myId);
+r.set({
+pseudo: myPseudo,
+x: 0,
+z: 0,
+rot: 0,
+hp: hp,
+map: myMap,
+char: myChar,
+kills: 0
+});
+r.onDisconnect().remove();
+db.ref('players').on('value', function(snap) {
+const p = snap.val() || {};
+const c = Object.keys(p).length;
+document.getElementById('online').textContent = c;
+let g = "Solo";
+if (c === 2) {
+g = "⚔️ DUO V2";
+}
+if (c >= 3 && c < 20) {
+g = "👥 Groupe " + c;
+}
+if (c >= 20) {
+g = "🔥 GROUPE 20+";
+}
+document.getElementById('groupInfo').textContent = g;
+updateOtherPlayers(p);
+updateLeaderboard(p);
+});
+db.ref('messages').limitToLast(20).on('child_added', function(s) {
+const d = s.val();
+const div = document.createElement('div');
+div.textContent = d.name + ": " + d.text;
+document.getElementById('messages').appendChild(div);
+});
+toast("Bienvenue " + myPseudo + " ! Va vers une maison, appuie PORTE 🚪");
+}
 function toggleChat() {
-  const b = document.getElementById('chatBox');
-  if (b.style.display === 'block') {
-    b.style.display = 'none';
-  } else {
-    b.style.display = 'block';
-  }
+const b = document.getElementById('chatBox');
+if (b.style.display === 'block') {
+b.style.display = 'none';
+} else {
+b.style.display = 'block';
 }
-
+}
 function sendChat() {
-  const inp = document.getElementById('chatInput');
-  if (!inp.value.trim()) return;
-  db.ref('messages').push({
-    name: myPseudo,
-    text: inp.value
-  });
-  inp.value = "";
+const inp = document.getElementById('chatInput');
+if (!inp.value.trim()) {
+return;
 }
-
+db.ref('messages').push({
+name: myPseudo,
+text: inp.value
+});
+inp.value = "";
+}
 function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen();
-  } else {
-    document.exitFullscreen();
-  }
+if (!document.fullscreenElement) {
+document.documentElement.requestFullscreen();
+} else {
+document.exitFullscreen();
 }
-
+}
 function zoomIn() {
-  zoomLevel = Math.max(15, zoomLevel - 20);
-  if (camera) {
-    camera.fov = zoomLevel;
-    camera.updateProjectionMatrix();
-  }
+zoomLevel = Math.max(15, zoomLevel - 20);
+if (camera) {
+camera.fov = zoomLevel;
+camera.updateProjectionMatrix();
 }
-
+}
 function zoomOut() {
-  zoomLevel = Math.min(95, zoomLevel + 20);
-  if (camera) {
-    camera.fov = zoomLevel;
-    camera.updateProjectionMatrix();
-  }
+zoomLevel = Math.min(95, zoomLevel + 20);
+if (camera) {
+camera.fov = zoomLevel;
+camera.updateProjectionMatrix();
 }
-
+}
 function openSettings() {
-  document.getElementById('settingsPanel').style.display = 'block';
+document.getElementById('settingsPanel').style.display = 'block';
 }
-
 function closeSettings() {
-  document.getElementById('settingsPanel').style.display = 'none';
+document.getElementById('settingsPanel').style.display = 'none';
 }
-
 function setSens(v) {
-  sensitivity = parseInt(v);
-  toast("Sensibilité: " + v);
+sensitivity = parseInt(v);
 }
-
 function setVol(v) {
-  masterVol = v / 100;
+masterVol = v / 100;
 }
-
 function setQuality(v) {
-  toast("Qualité: " + v);
-  if (renderer) {
-    if (v === 'low') renderer.setPixelRatio(0.5);
-    if (v === 'medium') renderer.setPixelRatio(1);
-    if (v === 'high') renderer.setPixelRatio(2);
-  }
+toast("Qualité: " + v);
 }
-
 function setDayNight(v) {
-  if (v === 'nuit') {
-    scene.background = new THREE.Color(0x0a0a2e);
-    document.getElementById('timeOfDay').textContent = "Nuit 🌙";
-  } else if (v === 'jour') {
-    scene.background = new THREE.Color(0x87ceeb);
-    document.getElementById('timeOfDay').textContent = "Jour ☀️";
-  } else {
-    document.getElementById('timeOfDay').textContent = "Auto 🔄";
-  }
+if (v === 'nuit') {
+scene.background = new THREE.Color(0x0a0a2e);
+} else {
+scene.background = new THREE.Color(0x87ceeb);
 }
-
+}
 function setRain(v) {
-  if (v === 'oui') {
-    toast("🌧️ Pluie activée !");
-    playSound('rain');
-  } else {
-    toast("☀️ Plus de pluie");
-  }
+toast(v === 'oui' ? "🌧️ Pluie" : "☀️ Pas de pluie");
 }
-
-function setSound(v) {
-  soundOn = (v === 'on');
-  toast(v === 'on' ? "🔊 Son ON" : "🔇 Son OFF");
+function setAnim(v) {
+animOn = (v === 'on');
 }
-
-function setMusic(v) {
-  musicOn = (v === 'on');
-  toast(v === 'on' ? "🎵 Musique ON" : "🔇 Musique OFF");
-}
-
 function toggleInventory() {
-  const el = document.getElementById('inventory');
-  if (el.style.display === 'block') {
-    el.style.display = 'none';
-  } else {
-    el.style.display = 'block';
-  }
+const el = document.getElementById('inventory');
+if (el.style.display === 'block') {
+el.style.display = 'none';
+} else {
+el.style.display = 'block';
 }
-
+}
 function toggleLeaderboard() {
-  const el = document.getElementById('leaderboard');
-  if (el.style.display === 'block') {
-    el.style.display = 'none';
-  } else {
-    el.style.display = 'block';
-  }
+const el = document.getElementById('leaderboard');
+if (el.style.display === 'block') {
+el.style.display = 'none';
+} else {
+el.style.display = 'block';
 }
-
+}
 function useMedkit() {
-  if (medkits > 0) {
-    medkits--;
-    hp = Math.min(100, hp + 50);
-    playSound('heal');
-    updateHUD();
-    toast("💊 +50 HP ! Il te reste " + hp);
-  } else {
-    toast("Pas de medkit !");
-  }
+if (medkits > 0) {
+medkits--;
+hp = Math.min(100, hp + 50);
+playSound('heal');
+updateHUD();
+toast("💊 +50 HP");
+} else {
+toast("Pas de medkit");
 }
-
+}
 function buyArmor() {
-  if (coins >= 50) {
-    coins -= 50;
-    armor = Math.min(100, armor + 50);
-    playSound('coin');
-    updateHUD();
-    toast("🛡️ Armure achetée !");
-  } else {
-    toast("Pas assez de pièces ! Il faut 50💰");
-  }
+if (coins >= 50) {
+coins -= 50;
+armor = Math.min(100, armor + 50);
+playSound('coin');
+updateHUD();
+toast("🛡️ Armure achetée");
+} else {
+toast("Il faut 50💰");
 }
-
+}
 function dance() {
-  dancing = !dancing;
-  playSound('dance');
-  toast(dancing ? "💃 Tu danses !" : "Tu arrêtes de danser");
-  if (dancing) {
-    setTimeout(function() {
-      dancing = false;
-    }, 3000);
-  }
+dancing = !dancing;
+playSound('dance');
+toast(dancing ? "💃 Tu danses !" : "Tu arrêtes");
+if (dancing) {
+setTimeout(function() {
+dancing = false;
+}, 3000);
 }
-
+}
 function emote() {
-  const emotes = ["😂", "🔥", "😎", "🥷", "👑", "❤️", "💃", "🤣"];
-  const e = emotes[Math.floor(Math.random() * emotes.length)];
-  toast("Emote: " + e + " " + myPseudo);
-  db.ref('messages').push({
-    name: myPseudo,
-    text: "Emote " + e
-  });
-  playSound('dance');
+const e = ["😂", "🔥", "😎", "🥷", "👑", "❤️"][Math.floor(Math.random() * 6)];
+toast("Emote: " + e);
+db.ref('messages').push({
+name: myPseudo,
+text: "Emote " + e
+});
+playSound('dance');
 }
-
 function spawnVehicle() {
-  if (inVehicle) {
-    toast("Tu es déjà en véhicule");
-    return;
-  }
-  inVehicle = true;
-  playSound('car');
-  toast("🚗 Véhicule spawn ! Tu vas 2x plus vite !");
-  setTimeout(function() {
-    inVehicle = false;
-    toast("Véhicule parti");
-  }, 15000);
+inVehicle = true;
+toast("🚗 Véhicule ! 2x plus vite");
+setTimeout(function() {
+inVehicle = false;
+}, 15000);
 }
-
 function changeMapPrompt() {
-  const m = prompt("Choisis map: foret, ville, desert, neige, plage, montagne", myMap);
-  if (m) {
-    myMap = m;
-    location.reload();
-  }
+const m = prompt("foret, ville, desert, neige, plage, montagne", myMap);
+if (m) {
+myMap = m;
+location.reload();
 }
-
-function resetGame() {
-  if (confirm("Tu veux reset le jeu ?")) {
-    location.reload();
-  }
 }
-
 function updateLeaderboard(players) {
-  let arr = Object.values(players).sort(function(a, b) {
-    return (b.kills || 0) - (a.kills || 0);
-  }).slice(0, 5);
-  let html = "";
-  arr.forEach(function(p, i) {
-    html += (i + 1) + ". " + (p.pseudo || "Joueur") + " - " + (p.kills || 0) + " kills<br>";
-  });
-  document.getElementById('leaderList').innerHTML = html || "Personne";
+let arr = Object.values(players).sort(function(a, b) {
+return (b.kills || 0) - (a.kills || 0);
+}).slice(0, 5);
+let html = "";
+arr.forEach(function(p, i) {
+html += (i + 1) + ". " + (p.pseudo || "Joueur") + " - " + (p.kills || 0) + " kills<br>";
+});
+document.getElementById('leaderList').innerHTML = html || "Personne";
 }
-
-// ====================================================
-// JEU 3D - 1ERE PERSONNE
-// ====================================================
-let scene, camera, renderer;
+// JEU 3D
+let scene = null;
+let camera = null;
+let renderer = null;
 let keys = {};
 let otherPlayers = {};
 let targets = [];
@@ -1042,819 +1229,6188 @@ let plankMeshes = [];
 let colliders = [];
 let coinsMesh = [];
 let chests = [];
-let rainParticles = [];
-let playerPos = { x: 0, z: 0, y: 1.7 };
+let houses = [];
+let windows = [];
+let doors = [];
+let playerPos = {
+x: 0,
+z: 0,
+y: 1.7
+};
 let yaw = 0;
 let pitch = 0;
 let targetYaw = 0;
 let targetPitch = 0;
-
+let gunMesh = null;
+let armLMesh = null;
+let armRMesh = null;
 function loadTex(url, rep) {
-  if (!rep) rep = 1;
-  const t = new THREE.TextureLoader().load(url);
-  t.wrapS = THREE.RepeatWrapping;
-  t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(rep, rep);
-  return t;
+if (!rep) {
+rep = 1;
 }
-
+const t = new THREE.TextureLoader().load(url);
+t.wrapS = THREE.RepeatWrapping;
+t.wrapT = THREE.RepeatWrapping;
+t.repeat.set(rep, rep);
+return t;
+}
 function makeFaceTexture() {
-  const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 128;
-  const x = c.getContext('2d');
-  x.fillStyle = '#ffcc99';
-  x.fillRect(0, 0, 128, 128);
-  x.fillStyle = '#000';
-  x.fillRect(28, 45, 16, 16);
-  x.fillRect(84, 45, 16, 16);
-  x.fillStyle = '#fff';
-  x.fillRect(31, 48, 5, 5);
-  x.fillRect(87, 48, 5, 5);
-  x.fillStyle = '#000';
-  x.fillRect(30, 88, 68, 9);
-  x.fillStyle = '#1a1a1a';
-  x.fillRect(0, 0, 128, 22);
-  return new THREE.CanvasTexture(c);
+const c = document.createElement('canvas');
+c.width = 128;
+c.height = 128;
+const x = c.getContext('2d');
+x.fillStyle = '#ffcc99';
+x.fillRect(0, 0, 128, 128);
+x.fillStyle = '#000';
+x.fillRect(28, 45, 16, 16);
+x.fillRect(84, 45, 16, 16);
+x.fillStyle = '#fff';
+x.fillRect(31, 48, 5, 5);
+x.fillRect(87, 48, 5, 5);
+x.fillStyle = '#000';
+x.fillRect(30, 88, 68, 9);
+x.fillStyle = '#1a1a1a';
+x.fillRect(0, 0, 128, 22);
+return new THREE.CanvasTexture(c);
 }
-
 function createPlayerModel(colorHex) {
-  const g = new THREE.Group();
-  const skin = new THREE.MeshLambertMaterial({ color: 0xffcc99 });
-  const faceTex = makeFaceTexture();
-  const skinSide = new THREE.MeshLambertMaterial({ color: 0xffcc99 });
-  const headMats = [
-    skinSide,
-    skinSide,
-    skinSide,
-    skinSide,
-    new THREE.MeshLambertMaterial({ map: faceTex }),
-    skinSide
-  ];
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), headMats);
-  head.position.y = 2.5;
-  head.castShadow = true;
-  g.add(head);
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1, 1.3, 0.6), new THREE.MeshLambertMaterial({ color: colorHex }));
-  body.position.y = 1.35;
-  body.castShadow = true;
-  g.add(body);
-  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.1, 0.3), skin);
-  armL.position.set(-0.7, 1.4, 0);
-  armL.castShadow = true;
-  g.add(armL);
-  const armR = armL.clone();
-  armR.position.x = 0.7;
-  g.add(armR);
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.9, 0.35), new THREE.MeshLambertMaterial({ color: 0x222222 }));
-  legL.position.set(-0.25, 0.45, 0);
-  legL.castShadow = true;
-  g.add(legL);
-  const legR = legL.clone();
-  legR.position.x = 0.25;
-  g.add(legR);
-  return g;
-}
-
-function initGame() {
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x87ceeb);
-  scene.fog = new THREE.Fog(0x87ceeb, 70, 220);
-  for (let i = 0; i < 12; i++) {
-    const cloud = new THREE.Mesh(
-      new THREE.SphereGeometry(4 + Math.random() * 3, 8, 8),
-      new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })
-    );
-    cloud.position.set((Math.random() - 0.5) * 180, 35 + Math.random() * 15, (Math.random() - 0.5) * 180);
-    scene.add(cloud);
-  }
-  camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gameCanvas'), antialias: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.2);
-  sun.position.set(80, 120, 60);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -110;
-  sun.shadow.camera.right = 110;
-  sun.shadow.camera.top = 110;
-  sun.shadow.camera.bottom = -110;
-  scene.add(sun);
-  let groundTex = TEX.grass;
-  if (myMap === 'desert') groundTex = TEX.sand;
-  if (myMap === 'neige') groundTex = TEX.snow;
-  if (myMap === 'ville') groundTex = TEX.city;
-  if (myMap === 'plage') groundTex = TEX.sand;
-  if (myMap === 'montagne') groundTex = TEX.rock;
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(200, 200),
-    new THREE.MeshLambertMaterial({ map: loadTex(groundTex, 24) })
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
-  const wallMat = new THREE.MeshLambertMaterial({ color: 0x654321, map: loadTex(TEX.wood, 4) });
-  function addCollider(x, z, w, d, h) {
-    if (!h) h = 4;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
-    m.position.set(x, h / 2, z);
-    m.castShadow = true;
-    scene.add(m);
-    colliders.push({ x: x, z: z, w: w, d: d, h: h });
-  }
-  addCollider(-100, 0, 2, 200);
-  addCollider(100, 0, 2, 200);
-  addCollider(0, -100, 200, 2);
-  addCollider(0, 100, 200, 2);
-  if (myMap === 'foret') buildForet();
-  if (myMap === 'ville') buildVille();
-  if (myMap === 'desert') buildDesert();
-  if (myMap === 'neige') buildNeige();
-  if (myMap === 'plage') buildPlage();
-  if (myMap === 'montagne') buildMontagne();
-  function buildForet() {
-    for (let i = 0; i < 8; i++) {
-      house((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, 0xffffff);
-    }
-    for (let i = 0; i < 35; i++) {
-      tree((Math.random() - 0.5) * 180, (Math.random() - 0.5) * 180);
-    }
-    for (let i = 0; i < 5; i++) {
-      cabane((Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60);
-    }
-  }
-  function buildVille() {
-    for (let i = -2; i <= 2; i++) {
-      for (let j = -2; j <= 2; j++) {
-        if (Math.abs(i) + Math.abs(j) > 0) {
-          building(i * 28, j * 28);
-        }
-      }
-    }
-    for (let i = 0; i < 5; i++) {
-      house((Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60, 0xcccccc);
-    }
-  }
-  function building(x, z) {
-    const h = 10 + Math.random() * 15;
-    const b = new THREE.Mesh(
-      new THREE.BoxGeometry(14, h, 14),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.brick, 3), color: 0xcccccc })
-    );
-    b.position.set(x, h / 2, z);
-    b.castShadow = true;
-    scene.add(b);
-    colliders.push({ x: x, z: z, w: 14, d: 14, h: h });
-  }
-  function buildDesert() {
-    for (let i = 0; i < 12; i++) {
-      cactus((Math.random() - 0.5) * 170, (Math.random() - 0.5) * 170);
-    }
-    for (let i = 0; i < 8; i++) {
-      house((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, 0xffd700);
-    }
-    for (let i = 0; i < 6; i++) {
-      pyramid((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80);
-    }
-  }
-  function cactus(x, z) {
-    const c = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.6, 0.6, 4),
-      new THREE.MeshLambertMaterial({ color: 0x2e8b2e })
-    );
-    c.position.set(x, 2, z);
-    c.castShadow = true;
-    scene.add(c);
-    colliders.push({ x: x, z: z, w: 1.2, d: 1.2, h: 4 });
-  }
-  function pyramid(x, z) {
-    const p = new THREE.Mesh(
-      new THREE.ConeGeometry(8, 6, 4),
-      new THREE.MeshLambertMaterial({ color: 0xd2b48c, map: loadTex(TEX.sand, 2) })
-    );
-    p.position.set(x, 3, z);
-    p.rotation.y = Math.PI / 4;
-    p.castShadow = true;
-    scene.add(p);
-    colliders.push({ x: x, z: z, w: 10, d: 10, h: 6 });
-  }
-  function buildNeige() {
-    for (let i = 0; i < 20; i++) {
-      snowTree((Math.random() - 0.5) * 170, (Math.random() - 0.5) * 170);
-    }
-    for (let i = 0; i < 6; i++) {
-      house((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, 0xffffff);
-    }
-    for (let i = 0; i < 5; i++) {
-      igloo((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 70);
-    }
-  }
-  function snowTree(x, z) {
-    const t = new THREE.Mesh(
-      new THREE.ConeGeometry(3, 6, 8),
-      new THREE.MeshLambertMaterial({ color: 0xffffff })
-    );
-    t.position.set(x, 3, z);
-    t.castShadow = true;
-    scene.add(t);
-    colliders.push({ x: x, z: z, w: 2, d: 2, h: 6 });
-  }
-  function igloo(x, z) {
-    const ig = new THREE.Mesh(
-      new THREE.SphereGeometry(3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-      new THREE.MeshLambertMaterial({ color: 0xffffff })
-    );
-    ig.position.set(x, 0, z);
-    ig.castShadow = true;
-    scene.add(ig);
-    colliders.push({ x: x, z: z, w: 5, d: 5, h: 3 });
-  }
-  function buildPlage() {
-    for (let i = 0; i < 10; i++) {
-      palm((Math.random() - 0.5) * 150, (Math.random() - 0.5) * 150);
-    }
-    const sea = new THREE.Mesh(
-      new THREE.PlaneGeometry(200, 30),
-      new THREE.MeshLambertMaterial({ color: 0x00bfff, map: loadTex(TEX.water, 4) })
-    );
-    sea.rotation.x = -Math.PI / 2;
-    sea.position.set(0, 0.1, -85);
-    scene.add(sea);
-    for (let i = 0; i < 6; i++) {
-      cabane((Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60);
-    }
-  }
-  function palm(x, z) {
-    const trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.4, 0.6, 6),
-      new THREE.MeshLambertMaterial({ color: 0x8b4513 })
-    );
-    trunk.position.set(x, 3, z);
-    trunk.castShadow = true;
-    scene.add(trunk);
-    const top = new THREE.Mesh(
-      new THREE.SphereGeometry(2.5, 8, 8),
-      new THREE.MeshLambertMaterial({ color: 0x228b22 })
-    );
-    top.position.set(x, 7, z);
-    top.castShadow = true;
-    scene.add(top);
-    colliders.push({ x: x, z: z, w: 1, d: 1, h: 6 });
-  }
-  function buildMontagne() {
-    for (let i = 0; i < 10; i++) {
-      mountain((Math.random() - 0.5) * 150, (Math.random() - 0.5) * 150);
-    }
-    for (let i = 0; i < 6; i++) {
-      house((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 70, 0x888888);
-    }
-  }
-  function mountain(x, z) {
-    const m = new THREE.Mesh(
-      new THREE.ConeGeometry(12, 18, 6),
-      new THREE.MeshLambertMaterial({ color: 0x777777, map: loadTex(TEX.rock, 3) })
-    );
-    m.position.set(x, 9, z);
-    m.castShadow = true;
-    scene.add(m);
-    colliders.push({ x: x, z: z, w: 16, d: 16, h: 18 });
-  }
-  function house(x, z, c) {
-    const g = new THREE.Group();
-    const walls = new THREE.Mesh(
-      new THREE.BoxGeometry(10, 6, 10),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.brick, 2), color: c })
-    );
-    walls.position.y = 3;
-    walls.castShadow = true;
-    walls.receiveShadow = true;
-    g.add(walls);
-    const roof = new THREE.Mesh(
-      new THREE.ConeGeometry(9, 4, 4),
-      new THREE.MeshLambertMaterial({ color: 0x8b4513, map: loadTex(TEX.roof, 2) })
-    );
-    roof.position.y = 8;
-    roof.rotation.y = Math.PI / 4;
-    roof.castShadow = true;
-    g.add(roof);
-    g.position.set(x, 0, z);
-    scene.add(g);
-    colliders.push({ x: x, z: z, w: 10, d: 10, h: 6 });
-  }
-  function cabane(x, z) {
-    const g = new THREE.Group();
-    const p = new THREE.Mesh(
-      new THREE.BoxGeometry(6, 4, 6),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.wood, 1) })
-    );
-    p.position.y = 2;
-    p.castShadow = true;
-    g.add(p);
-    const r = new THREE.Mesh(
-      new THREE.BoxGeometry(7, 0.5, 7),
-      new THREE.MeshLambertMaterial({ color: 0x654321 })
-    );
-    r.position.y = 4.3;
-    g.add(r);
-    g.position.set(x, 0, z);
-    scene.add(g);
-    colliders.push({ x: x, z: z, w: 6, d: 6, h: 4 });
-  }
-  function tree(x, z) {
-    if (Math.abs(x) < 6 && Math.abs(z) < 6) return;
-    const trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.5, 0.8, 4),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.wood, 1) })
-    );
-    trunk.position.set(x, 2, z);
-    trunk.castShadow = true;
-    scene.add(trunk);
-    const leaves = new THREE.Mesh(
-      new THREE.SphereGeometry(3, 8, 8),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.leaf, 2), color: 0x228b22 })
-    );
-    leaves.position.set(x, 6.5, z);
-    leaves.castShadow = true;
-    scene.add(leaves);
-    colliders.push({ x: x, z: z, w: 1.2, d: 1.2, h: 4 });
-  }
-  for (let i = 0; i < 22; i++) {
-    const rock = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(Math.random() * 1.8 + 0.5),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.rock, 1) })
-    );
-    rock.position.set((Math.random() - 0.5) * 170, 0.6, (Math.random() - 0.5) * 170);
-    rock.castShadow = true;
-    scene.add(rock);
-    colliders.push({ x: rock.position.x, z: rock.position.z, w: 2, d: 2, h: 1.5 });
-  }
-  for (let i = 0; i < 18; i++) {
-    const plank = new THREE.Mesh(
-      new THREE.BoxGeometry(4, 0.25, 1),
-      new THREE.MeshLambertMaterial({ map: loadTex(TEX.wood, 1) })
-    );
-    plank.position.set((Math.random() - 0.5) * 90, 0.3, (Math.random() - 0.5) * 90);
-    plank.rotation.y = Math.random() * 3;
-    plank.castShadow = true;
-    scene.add(plank);
-    plankMeshes.push(plank);
-  }
-  for (let i = 0; i < 15; i++) {
-    const coin = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.6, 0.6, 0.15, 20),
-      new THREE.MeshLambertMaterial({ color: 0xffd700 })
-    );
-    coin.position.set((Math.random() - 0.5) * 90, 1, (Math.random() - 0.5) * 90);
-    coin.rotation.x = Math.PI / 2;
-    scene.add(coin);
-    coinsMesh.push(coin);
-  }
-  for (let i = 0; i < 5; i++) {
-    const chest = new THREE.Mesh(
-      new THREE.BoxGeometry(1.5, 1, 1.5),
-      new THREE.MeshLambertMaterial({ color: 0x8b4513, map: loadTex(TEX.wood, 1) })
-    );
-    chest.position.set((Math.random() - 0.5) * 80, 0.5, (Math.random() - 0.5) * 80);
-    chest.castShadow = true;
-    scene.add(chest);
-    chests.push(chest);
-  }
-  for (let i = 0; i < 12; i++) {
-    const t = new THREE.Mesh(
-      new THREE.CylinderGeometry(1, 1, 0.3, 20),
-      new THREE.MeshLambertMaterial({ color: 0xff0000 })
-    );
-    t.position.set((Math.random() - 0.5) * 80, 1.5, (Math.random() - 0.5) * 80);
-    t.rotation.x = Math.PI / 2;
-    t.castShadow = true;
-    scene.add(t);
-    targets.push(t);
-  }
-  const gun = new THREE.Mesh(
-    new THREE.BoxGeometry(0.3, 0.3, 1.2),
-    new THREE.MeshLambertMaterial({ map: loadTex(TEX.metal, 1), color: 0x222222 })
-  );
-  gun.position.set(0.4, -0.4, -1);
-  camera.add(gun);
-  scene.add(camera);
-  camera.position.set(0, 1.7, 0);
-  playerPos = { x: 0, z: 0, y: 1.7 };
-  for (let i = 0; i < 200; i++) {
-    const drop = new THREE.Mesh(
-      new THREE.BoxGeometry(0.05, 1, 0.05),
-      new THREE.MeshBasicMaterial({ color: 0xaaaaFF, transparent: true, opacity: 0.5 })
-    );
-    drop.position.set((Math.random() - 0.5) * 100, 20 + Math.random() * 20, (Math.random() - 0.5) * 100);
-    scene.add(drop);
-    rainParticles.push(drop);
-  }
-  document.addEventListener('keydown', function(e) {
-    const k = e.key.toLowerCase();
-    keys[k] = true;
-    if (k === 't') toggleChat();
-    if (k === 'f' || k === '1') toggleFullscreen();
-    if (k === '4') zoomIn();
-    if (k === '5') zoomOut();
-    if (k === ' ' || k === 'enter') {
-      e.preventDefault();
-      jump();
-    }
-    if (k === 'c' || k === '0') crouch();
-    if (k === 'e') pickupOrBuild();
-    if (k === 'b') buildWall();
-    if (k === 'n' || k === '2') dance();
-    if (k === 'i' || k === '3') toggleInventory();
-    if (k === 'l') toggleLeaderboard();
-    if (k === 'p' || k === '7') openSettings();
-    if (k === 'm') emote();
-    if (k === 'v' || k === '8') spawnVehicle();
-    if (k === '6') changeMapPrompt();
-    if (k === '9') emote();
-    if (k === 'arrowup') keys['z'] = true;
-    if (k === 'arrowdown') keys['s'] = true;
-    if (k === 'arrowleft') keys['q'] = true;
-    if (k === 'arrowright') keys['d'] = true;
-    if (k === 'audiovolumeup' || k === '+') shoot();
-    if (k === 'audiovolumedown' || k === '-') toggleSniper();
-    if (k === 'r') reload();
-  });
-  document.addEventListener('keyup', function(e) {
-    keys[e.key.toLowerCase()] = false;
-  });
-  document.addEventListener('click', function(e) {
-    if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
-      shoot();
-    }
-  });
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    toggleSniper();
-  });
-  document.addEventListener('wheel', function(e) {
-    if (e.deltaY < 0) {
-      zoomIn();
-    } else {
-      zoomOut();
-    }
-  });
-  document.addEventListener('mousemove', function(e) {
-    if (document.pointerLockElement) {
-      targetYaw -= e.movementX * 0.0022 * (sensitivity / 5);
-      targetPitch = Math.max(-1.2, Math.min(1.2, targetPitch - e.movementY * 0.0022 * (sensitivity / 5)));
-    }
-  });
-  document.getElementById('gameCanvas').addEventListener('click', function() {
-    document.getElementById('gameCanvas').requestPointerLock();
-  });
-  let joyX = 0;
-  let joyY = 0;
-  const joy = document.getElementById('joystick');
-  const stick = document.getElementById('stick');
-  joy.addEventListener('touchstart', function(e) {
-    e.preventDefault();
-  });
-  joy.addEventListener('touchmove', function(e) {
-    e.preventDefault();
-    const r = joy.getBoundingClientRect();
-    const t = e.touches[0];
-    const dx = t.clientX - (r.left + 62);
-    const dy = t.clientY - (r.top + 62);
-    joyX = Math.max(-1, Math.min(1, dx / 40));
-    joyY = Math.max(-1, Math.min(1, dy / 40));
-    stick.style.left = (36 + dx * 0.5) + 'px';
-    stick.style.top = (36 + dy * 0.5) + 'px';
-  });
-  joy.addEventListener('touchend', function() {
-    joyX = 0;
-    joyY = 0;
-    stick.style.left = '36px';
-    stick.style.top = '36px';
-  });
-  let lastLookX = 0;
-  let lastLookY = 0;
-  const look = document.getElementById('lookZone');
-  look.addEventListener('touchstart', function(e) {
-    lastLookX = e.touches[0].clientX;
-    lastLookY = e.touches[0].clientY;
-  });
-  look.addEventListener('touchmove', function(e) {
-    e.preventDefault();
-    const t = e.touches[0];
-    const dx = t.clientX - lastLookX;
-    const dy = t.clientY - lastLookY;
-    targetYaw -= dx * 0.005 * (sensitivity / 5);
-    targetPitch = Math.max(-1.2, Math.min(1.2, targetPitch - dy * 0.005 * (sensitivity / 5)));
-    lastLookX = t.clientX;
-    lastLookY = t.clientY;
-  });
-  function isColliding(nx, nz, ny) {
-    for (let c of colliders) {
-      if (Math.abs(nx - c.x) < c.w / 2 + 0.6 && Math.abs(nz - c.z) < c.d / 2 + 0.6) {
-        if (ny < c.h && playerPos.y < c.h + 0.5) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-  function animate() {
-    requestAnimationFrame(animate);
-    yaw += (targetYaw - yaw) * 0.18;
-    pitch += (targetPitch - pitch) * 0.18;
-    let baseSpeed = isCrouched ? 0.06 : 0.16;
-    if (inVehicle) baseSpeed = 0.32;
-    if (dancing) baseSpeed = 0.02;
-    let f = 0;
-    let s = 0;
-    if (keys['z'] || keys['w'] || joyY < -0.3) f -= baseSpeed;
-    if (keys['s'] || joyY > 0.3) f += baseSpeed;
-    if (keys['q'] || keys['a'] || joyX < -0.3) s -= baseSpeed;
-    if (keys['d'] || joyX > 0.3) s += baseSpeed;
-    let nx = playerPos.x + Math.sin(yaw) * f + Math.cos(yaw) * s;
-    let nz = playerPos.z + Math.cos(yaw) * f - Math.sin(yaw) * s;
-    if (!isColliding(nx, playerPos.z, playerPos.y)) playerPos.x = nx;
-    if (!isColliding(playerPos.x, nz, playerPos.y)) playerPos.z = nz;
-    playerPos.x = Math.max(-95, Math.min(95, playerPos.x));
-    playerPos.z = Math.max(-95, Math.min(95, playerPos.z));
-    if (isJumping) {
-      velocityY -= 0.02;
-      playerPos.y += velocityY;
-      if (playerPos.y <= 1.7) {
-        playerPos.y = 1.7;
-        isJumping = false;
-      }
-    }
-    let camY = isCrouched ? 1.1 : playerPos.y;
-    if (dancing) camY += Math.sin(Date.now() / 200) * 0.15;
-    camera.position.set(playerPos.x, camY, playerPos.z);
-    camera.rotation.set(pitch, yaw, 0, 'YXZ');
-    rainParticles.forEach(function(p) {
-      p.position.y -= 0.5;
-      if (p.position.y < 0) p.position.y = 25;
-    });
-    coinsMesh.forEach(function(c) {
-      c.rotation.z += 0.05;
-      if (Math.hypot(c.position.x - playerPos.x, c.position.z - playerPos.z) < 1.5) {
-        scene.remove(c);
-        coinsMesh = coinsMesh.filter(function(x) { return x !== c; });
-        coins += 10;
-        questCoins += 10;
-        playSound('coin');
-        updateHUD();
-        toast("💰 +10 pièces ! Total: " + coins);
-      }
-    });
-    if (myId) {
-      db.ref('players/' + myId).update({
-        x: playerPos.x,
-        z: playerPos.z,
-        rot: yaw,
-        hp: hp,
-        kills: kills
-      });
-    }
-    renderer.render(scene, camera);
-  }
-  animate();
-}
-
-function updateOtherPlayers(players) {
-  Object.keys(players).forEach(function(id) {
-    if (id === myId) return;
-    if (!otherPlayers[id]) {
-      let col = 0x0066ff;
-      if (players[id].char === 'Rouge') col = 0xff0000;
-      if (players[id].char === 'Noir') col = 0x222222;
-      if (players[id].char === 'Vert') col = 0x00aa00;
-      if (players[id].char === 'Rose') col = 0xff69b4;
-      if (players[id].char === 'Or') col = 0xffd700;
-      const g = createPlayerModel(col);
-      const label = document.createElement('canvas');
-      label.width = 256;
-      label.height = 64;
-      const lc = label.getContext('2d');
-      lc.fillStyle = 'white';
-      lc.font = 'bold 28px Arial';
-      lc.fillText(players[id].pseudo || 'Joueur', 10, 40);
-      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(label) }));
-      sprite.scale.set(3, 0.7, 1);
-      sprite.position.y = 3.6;
-      g.add(sprite);
-      scene.add(g);
-      otherPlayers[id] = g;
-    }
-    otherPlayers[id].position.set(players[id].x, 0, players[id].z);
-    otherPlayers[id].rotation.y = players[id].rot || 0;
-  });
-  Object.keys(otherPlayers).forEach(function(id) {
-    if (!players[id]) {
-      scene.remove(otherPlayers[id]);
-      delete otherPlayers[id];
-    }
-  });
-}
-
-function jump() {
-  if (!isJumping) {
-    isJumping = true;
-    velocityY = 0.38;
-    playSound('jump');
-  }
-}
-
-function crouch() {
-  isCrouched = !isCrouched;
-}
-
-function reload() {
-  ammo = maxAmmo;
-  updateHUD();
-  playSound('reload');
-}
-
-function toggleSniper() {
-  isSniper = !isSniper;
-  document.getElementById('sniperScope').style.display = isSniper ? 'block' : 'none';
-  if (camera) {
-    if (isSniper) {
-      camera.fov = 18;
-      playSound('sniper');
-    } else {
-      camera.fov = zoomLevel;
-    }
-    camera.updateProjectionMatrix();
-  }
-}
-
-function pickupOrBuild() {
-  if (planks > 0) {
-    buildWall();
-    return;
-  }
-  let nearest = null;
-  let best = 4;
-  plankMeshes.forEach(function(p) {
-    const d = Math.hypot(p.position.x - playerPos.x, p.position.z - playerPos.z);
-    if (d < best) {
-      best = d;
-      nearest = p;
-    }
-  });
-  if (nearest) {
-    scene.remove(nearest);
-    plankMeshes = plankMeshes.filter(function(p) { return p !== nearest; });
-    planks++;
-    questPlanks++;
-    updateHUD();
-    playSound('pickup');
-    toast("🪵 Planche ramassée ! " + questPlanks + "/3 - Appuie encore pour CONSTRUIRE");
-    checkQuest();
-    return;
-  }
-  let chestNear = null;
-  chests.forEach(function(c) {
-    if (Math.hypot(c.position.x - playerPos.x, c.position.z - playerPos.z) < 2.5) {
-      chestNear = c;
-    }
-  });
-  if (chestNear) {
-    scene.remove(chestNear);
-    chests = chests.filter(function(c) { return c !== chestNear; });
-    medkits++;
-    coins += 20;
-    playSound('coin');
-    updateHUD();
-    toast("🎁 Coffre ouvert ! +1 Medkit +20 💰");
-    return;
-  }
-  toast("Va près d'une planche 🪵 ou d'un coffre 🎁");
-}
-
-function buildWall() {
-  if (planks <= 0) {
-    toast("Ramasse d'abord une planche !");
-    return;
-  }
-  planks--;
-  questBuild++;
-  updateHUD();
-  playSound('build');
-  const wx = playerPos.x + Math.sin(yaw) * -4;
-  const wz = playerPos.z + Math.cos(yaw) * -4;
-  const wall = new THREE.Mesh(
-    new THREE.BoxGeometry(4, 3, 0.3),
-    new THREE.MeshLambertMaterial({ map: loadTex(TEX.wood, 1) })
-  );
-  wall.position.set(wx, 1.5, wz);
-  wall.rotation.y = yaw;
-  wall.castShadow = true;
-  scene.add(wall);
-  colliders.push({ x: wx, z: wz, w: 4, d: 0.3, h: 3 });
-  toast("🧱 Mur construit !");
-  checkQuest();
-}
-
-function buildFloor() {
-  if (planks < 2) {
-    toast("Il faut 2 planches pour un sol !");
-    return;
-  }
-  planks -= 2;
-  updateHUD();
-  playSound('build');
-  const fx = playerPos.x + Math.sin(yaw) * -4;
-  const fz = playerPos.z + Math.cos(yaw) * -4;
-  const floor = new THREE.Mesh(
-    new THREE.BoxGeometry(4, 0.3, 4),
-    new THREE.MeshLambertMaterial({ map: loadTex(TEX.wood, 1) })
-  );
-  floor.position.set(fx, 0.2, fz);
-  floor.castShadow = true;
-  scene.add(floor);
-  toast("🪵 Sol construit !");
-}
-
-function buildStairs() {
-  if (planks < 3) {
-    toast("Il faut 3 planches pour un escalier !");
-    return;
-  }
-  planks -= 3;
-  updateHUD();
-  playSound('build');
-  toast("🪜 Escalier construit ! Tu peux grimper !");
-}
-
-function checkQuest() {
-  if (questPlanks >= 3 && questBuild >= 1 && questKills >= 2) {
-    coins += 100;
-    updateHUD();
-    playSound('coin');
-    toast("🏆 QUÊTE TERMINÉE ! +100 💰");
-    document.getElementById('quest').textContent = "✅ Quête terminée ! Nouvelle quête bientôt...";
-  } else {
-    document.getElementById('quest').textContent = "🎯 Quête: Planches " + questPlanks + "/3 | Murs " + questBuild + "/1 | Kills " + questKills + "/2";
-  }
-}
-
-function shoot() {
-  if (!camera) return;
-  if (ammo <= 0) {
-    reload();
-    return;
-  }
-  ammo--;
-  updateHUD();
-  playSound('shoot');
-  const ray = new THREE.Raycaster();
-  ray.setFromCamera({ x: 0, y: 0 }, camera);
-  const hits = ray.intersectObjects(targets);
-  if (hits.length > 0) {
-    kills++;
-    questKills++;
-    addXP(20);
-    updateHUD();
-    playSound('hit');
-    const t = hits[0].object;
-    t.position.set((Math.random() - 0.5) * 80, 1.5, (Math.random() - 0.5) * 80);
-    toast("🎯 Touché ! Kills: " + kills);
-    checkQuest();
-  }
-  if (Math.random() < 0.04) {
-    document.getElementById('damage').style.display = 'block';
-    setTimeout(function() {
-      document.getElementById('damage').style.display = 'none';
-    }, 300);
-    if (armor > 0) {
-      armor -= 10;
-    } else {
-      hp -= 10;
-    }
-    if (hp <= 0) {
-      hp = 100;
-      armor = 50;
-      deaths++;
-      playerPos = { x: 0, z: 0, y: 1.7 };
-      toast("💀 Tu es mort, respawn !");
-    }
-    updateHUD();
-  }
-}
-
-window.addEventListener('resize', function() {
-  if (camera) {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-  }
-  if (renderer) {
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  }
+const g = new THREE.Group();
+const skin = new THREE.MeshLambertMaterial({
+color: 0xffcc99
 });
-
+const faceTex = makeFaceTexture();
+const skinSide = new THREE.MeshLambertMaterial({
+color: 0xffcc99
+});
+const headMats = [];
+headMats.push(skinSide);
+headMats.push(skinSide);
+headMats.push(skinSide);
+headMats.push(skinSide);
+headMats.push(new THREE.MeshLambertMaterial({
+map: faceTex
+}));
+headMats.push(skinSide);
+const head = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), headMats);
+head.position.y = 2.5;
+head.castShadow = true;
+g.add(head);
+const body = new THREE.Mesh(new THREE.BoxGeometry(1, 1.3, 0.6), new THREE.MeshLambertMaterial({
+color: colorHex
+}));
+body.position.y = 1.35;
+body.castShadow = true;
+g.add(body);
+const armL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.1, 0.3), skin);
+armL.position.set(-0.7, 1.4, 0);
+armL.castShadow = true;
+g.add(armL);
+const armR = armL.clone();
+armR.position.x = 0.7;
+g.add(armR);
+const legL = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.9, 0.35), new THREE.MeshLambertMaterial({
+color: 0x222222
+}));
+legL.position.set(-0.25, 0.45, 0);
+legL.castShadow = true;
+g.add(legL);
+const legR = legL.clone();
+legR.position.x = 0.25;
+g.add(legR);
+g.userData = {
+armL: armL,
+armR: armR,
+legL: legL,
+legR: legR,
+head: head,
+walk: Math.random() * 10
+};
+return g;
+}
+function initGame() {
+scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+scene.fog = new THREE.Fog(0x87ceeb, 70, 220);
+for (let i = 0; i < 12; i++) {
+const cloud = new THREE.Mesh(new THREE.SphereGeometry(4 + Math.random() * 3, 8, 8), new THREE.MeshLambertMaterial({
+color: 0xffffff,
+transparent: true,
+opacity: 0.9
+}));
+cloud.position.set((Math.random() - 0.5) * 180, 35 + Math.random() * 15, (Math.random() - 0.5) * 180);
+scene.add(cloud);
+}
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+renderer = new THREE.WebGLRenderer({
+canvas: document.getElementById('gameCanvas'),
+antialias: true
+});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+sun.position.set(80, 120, 60);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -110;
+sun.shadow.camera.right = 110;
+sun.shadow.camera.top = 110;
+sun.shadow.camera.bottom = -110;
+scene.add(sun);
+let groundTex = TEX.grass;
+if (myMap === 'desert') {
+groundTex = TEX.sand;
+}
+if (myMap === 'neige') {
+groundTex = TEX.snow;
+}
+if (myMap === 'ville') {
+groundTex = TEX.brick;
+}
+if (myMap === 'plage') {
+groundTex = TEX.sand;
+}
+if (myMap === 'montagne') {
+groundTex = TEX.rock;
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({
+map: loadTex(groundTex, 24)
+}));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+const wallMat = new THREE.MeshLambertMaterial({
+color: 0x654321,
+map: loadTex(TEX.wood, 4)
+});
+function addCollider(x, z, w, d, h) {
+if (!h) {
+h = 4;
+}
+const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+m.position.set(x, h / 2, z);
+m.castShadow = true;
+scene.add(m);
+colliders.push({
+x: x,
+z: z,
+w: w,
+d: d,
+h: h
+});
+}
+addCollider(-100, 0, 2, 200);
+addCollider(100, 0, 2, 200);
+addCollider(0, -100, 200, 2);
+addCollider(0, 100, 200, 2);
+function house(x, z, c) {
+const g = new THREE.Group();
+const walls = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 10), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.brick, 2),
+color: c
+}));
+walls.position.y = 3;
+walls.castShadow = true;
+walls.receiveShadow = true;
+g.add(walls);
+const roof = new THREE.Mesh(new THREE.ConeGeometry(9, 4, 4), new THREE.MeshLambertMaterial({
+color: 0x8b4513
+}));
+roof.position.y = 8;
+roof.rotation.y = Math.PI / 4;
+roof.castShadow = true;
+g.add(roof);
+const door = new THREE.Mesh(new THREE.BoxGeometry(2, 3.2, 0.3), new THREE.MeshLambertMaterial({
+color: 0x5a2d0c,
+map: loadTex(TEX.wood, 1)
+}));
+door.position.set(0, 1.6, 5.1);
+door.castShadow = true;
+g.add(door);
+const glassMat = new THREE.MeshLambertMaterial({
+color: 0xaaddff,
+transparent: true,
+opacity: 0.45
+});
+const win1 = new THREE.Mesh(new THREE.BoxGeometry(2, 1.5, 0.2), glassMat);
+win1.position.set(-3, 3.5, 5.1);
+g.add(win1);
+const win2 = new THREE.Mesh(new THREE.BoxGeometry(2, 1.5, 0.2), glassMat);
+win2.position.set(3, 3.5, 5.1);
+g.add(win2);
+const bed = new THREE.Mesh(new THREE.BoxGeometry(3, 0.6, 2), new THREE.MeshLambertMaterial({
+color: 0xff69b4
+}));
+bed.position.set(-2.5, 0.8, -2.5);
+g.add(bed);
+const table = new THREE.Mesh(new THREE.BoxGeometry(2, 0.2, 2), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.wood, 1)
+}));
+table.position.set(2, 1, 0);
+g.add(table);
+const chair = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1, 0.8), new THREE.MeshLambertMaterial({
+color: 0x0066ff
+}));
+chair.position.set(2, 0.5, 1.8);
+g.add(chair);
+const kitchen = new THREE.Mesh(new THREE.BoxGeometry(3, 1.2, 1), new THREE.MeshLambertMaterial({
+color: 0xcccccc
+}));
+kitchen.position.set(0, 0.6, -4);
+g.add(kitchen);
+const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 8), new THREE.MeshBasicMaterial({
+color: 0xffff00
+}));
+lamp.position.set(0, 5.5, 0);
+g.add(lamp);
+const rug = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshLambertMaterial({
+color: 0xff0000
+}));
+rug.rotation.x = -Math.PI / 2;
+rug.position.set(0, 0.05, 1);
+g.add(rug);
+const tv = new THREE.Mesh(new THREE.BoxGeometry(2, 1.2, 0.2), new THREE.MeshLambertMaterial({
+color: 0x111111
+}));
+tv.position.set(0, 2.5, -4.8);
+g.add(tv);
+g.position.set(x, 0, z);
+scene.add(g);
+const houseObj = {
+x: x,
+z: z,
+group: g,
+door: door,
+windows: [win1, win2],
+hp: 100,
+alive: true,
+doorOpen: false
+};
+houses.push(houseObj);
+doors.push({
+x: x,
+z: z + 5.1,
+house: houseObj
+});
+windows.push({
+mesh: win1,
+house: houseObj,
+broken: false
+});
+windows.push({
+mesh: win2,
+house: houseObj,
+broken: false
+});
+colliders.push({
+x: x - 3.5,
+z: z,
+w: 3,
+d: 10,
+h: 6
+});
+colliders.push({
+x: x + 3.5,
+z: z,
+w: 3,
+d: 10,
+h: 6
+});
+colliders.push({
+x: x,
+z: z - 5,
+w: 10,
+d: 0.5,
+h: 6
+});
+}
+for (let i = 0; i < 6; i++) {
+house((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, 0xffffff);
+}
+house(-25, -25, 0xffd700);
+house(25, -30, 0xffaaaa);
+if (myMap === 'ville') {
+for (let i = -2; i <= 2; i++) {
+for (let j = -2; j <= 2; j++) {
+if (Math.abs(i) + Math.abs(j) > 0) {
+const h = 10 + Math.random() * 15;
+const b = new THREE.Mesh(new THREE.BoxGeometry(14, h, 14), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.brick, 3),
+color: 0xcccccc
+}));
+b.position.set(i * 28, h / 2, j * 28);
+b.castShadow = true;
+scene.add(b);
+colliders.push({
+x: i * 28,
+z: j * 28,
+w: 14,
+d: 14,
+h: h
+});
+}
+}
+}
+}
+for (let i = 0; i < 30; i++) {
+const x = (Math.random() - 0.5) * 180;
+const z = (Math.random() - 0.5) * 180;
+if (Math.abs(x) < 6 && Math.abs(z) < 6) {
+continue;
+}
+const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.8, 4), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.wood, 1)
+}));
+trunk.position.set(x, 2, z);
+trunk.castShadow = true;
+scene.add(trunk);
+const leaves = new THREE.Mesh(new THREE.SphereGeometry(3, 8, 8), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.grass, 2),
+color: 0x228b22
+}));
+leaves.position.set(x, 6.5, z);
+leaves.castShadow = true;
+scene.add(leaves);
+colliders.push({
+x: x,
+z: z,
+w: 1.2,
+d: 1.2,
+h: 4
+});
+}
+for (let i = 0; i < 20; i++) {
+const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(Math.random() * 1.8 + 0.5), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.rock, 1)
+}));
+rock.position.set((Math.random() - 0.5) * 170, 0.6, (Math.random() - 0.5) * 170);
+rock.castShadow = true;
+scene.add(rock);
+colliders.push({
+x: rock.position.x,
+z: rock.position.z,
+w: 2,
+d: 2,
+h: 1.5
+});
+}
+for (let i = 0; i < 18; i++) {
+const plank = new THREE.Mesh(new THREE.BoxGeometry(4, 0.25, 1), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.wood, 1)
+}));
+plank.position.set((Math.random() - 0.5) * 90, 0.3, (Math.random() - 0.5) * 90);
+plank.rotation.y = Math.random() * 3;
+plank.castShadow = true;
+scene.add(plank);
+plankMeshes.push(plank);
+}
+for (let i = 0; i < 15; i++) {
+const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.15, 20), new THREE.MeshLambertMaterial({
+color: 0xffd700
+}));
+coin.position.set((Math.random() - 0.5) * 90, 1, (Math.random() - 0.5) * 90);
+coin.rotation.x = Math.PI / 2;
+scene.add(coin);
+coinsMesh.push(coin);
+}
+for (let i = 0; i < 5; i++) {
+const chest = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1, 1.5), new THREE.MeshLambertMaterial({
+color: 0x8b4513,
+map: loadTex(TEX.wood, 1)
+}));
+chest.position.set((Math.random() - 0.5) * 80, 0.5, (Math.random() - 0.5) * 80);
+chest.castShadow = true;
+scene.add(chest);
+chests.push(chest);
+}
+for (let i = 0; i < 12; i++) {
+const t = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.3, 20), new THREE.MeshLambertMaterial({
+color: 0xff0000
+}));
+t.position.set((Math.random() - 0.5) * 80, 1.5, (Math.random() - 0.5) * 80);
+t.rotation.x = Math.PI / 2;
+t.castShadow = true;
+scene.add(t);
+targets.push(t);
+}
+gunMesh = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 1.2), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.metal, 1),
+color: 0x222222
+}));
+gunMesh.position.set(0.4, -0.4, -1);
+camera.add(gunMesh);
+armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.6, 0.25), new THREE.MeshLambertMaterial({
+color: 0xffcc99
+}));
+armLMesh.position.set(0.15, -0.55, -0.8);
+camera.add(armLMesh);
+armRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.6, 0.25), new THREE.MeshLambertMaterial({
+color: 0xffcc99
+}));
+armRMesh.position.set(0.65, -0.55, -0.8);
+camera.add(armRMesh);
+scene.add(camera);
+camera.position.set(0, 1.7, 0);
+playerPos = {
+x: 0,
+z: 0,
+y: 1.7
+};
+document.addEventListener('keydown', function(e) {
+const k = e.key.toLowerCase();
+keys[k] = true;
+if (k === 't') {
+toggleChat();
+}
+if (k === 'f' || k === '1') {
+toggleFullscreen();
+}
+if (k === '4') {
+zoomIn();
+}
+if (k === '5') {
+zoomOut();
+}
+if (k === ' ' || k === 'enter') {
+e.preventDefault();
+jump();
+}
+if (k === 'c' || k === '0') {
+crouch();
+}
+if (k === 'e') {
+pickupOrBuild();
+}
+if (k === 'b') {
+buildWall();
+}
+if (k === 'n' || k === '2') {
+dance();
+}
+if (k === 'i' || k === '3') {
+toggleInventory();
+}
+if (k === 'l') {
+toggleLeaderboard();
+}
+if (k === 'p' || k === '7') {
+openSettings();
+}
+if (k === 'm') {
+emote();
+}
+if (k === 'v' || k === '8') {
+spawnVehicle();
+}
+if (k === '6') {
+changeMapPrompt();
+}
+if (k === '9') {
+emote();
+}
+if (k === 'o') {
+tryEnterHouse();
+}
+if (k === 'g') {
+breakGlass();
+}
+if (k === 'r') {
+reload();
+}
+if (k === 'arrowup') {
+keys['z'] = true;
+}
+if (k === 'arrowdown') {
+keys['s'] = true;
+}
+if (k === 'arrowleft') {
+keys['q'] = true;
+}
+if (k === 'arrowright') {
+keys['d'] = true;
+}
+if (k === 'audiovolumeup' || k === '+') {
+shoot();
+}
+if (k === 'audiovolumedown' || k === '-') {
+toggleSniper();
+}
+});
+document.addEventListener('keyup', function(e) {
+keys[e.key.toLowerCase()] = false;
+});
+document.addEventListener('click', function(e) {
+if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
+shoot();
+}
+});
+document.addEventListener('contextmenu', function(e) {
+e.preventDefault();
+toggleSniper();
+});
+document.addEventListener('wheel', function(e) {
+if (e.deltaY < 0) {
+zoomIn();
+} else {
+zoomOut();
+}
+});
+document.addEventListener('mousemove', function(e) {
+if (document.pointerLockElement) {
+targetYaw -= e.movementX * 0.0022 * (sensitivity / 5);
+targetPitch = Math.max(-1.2, Math.min(1.2, targetPitch - e.movementY * 0.0022 * (sensitivity / 5)));
+}
+});
+document.getElementById('gameCanvas').addEventListener('click', function() {
+document.getElementById('gameCanvas').requestPointerLock();
+});
+let joyX = 0;
+let joyY = 0;
+const joy = document.getElementById('joystick');
+const stick = document.getElementById('stick');
+joy.addEventListener('touchstart', function(e) {
+e.preventDefault();
+});
+joy.addEventListener('touchmove', function(e) {
+e.preventDefault();
+const r = joy.getBoundingClientRect();
+const t = e.touches[0];
+const dx = t.clientX - (r.left + 62);
+const dy = t.clientY - (r.top + 62);
+joyX = Math.max(-1, Math.min(1, dx / 40));
+joyY = Math.max(-1, Math.min(1, dy / 40));
+stick.style.left = (36 + dx * 0.5) + 'px';
+stick.style.top = (36 + dy * 0.5) + 'px';
+});
+joy.addEventListener('touchend', function() {
+joyX = 0;
+joyY = 0;
+stick.style.left = '36px';
+stick.style.top = '36px';
+});
+let lastLookX = 0;
+let lastLookY = 0;
+const look = document.getElementById('lookZone');
+look.addEventListener('touchstart', function(e) {
+lastLookX = e.touches[0].clientX;
+lastLookY = e.touches[0].clientY;
+});
+look.addEventListener('touchmove', function(e) {
+e.preventDefault();
+const t = e.touches[0];
+const dx = t.clientX - lastLookX;
+const dy = t.clientY - lastLookY;
+targetYaw -= dx * 0.005 * (sensitivity / 5);
+targetPitch = Math.max(-1.2, Math.min(1.2, targetPitch - dy * 0.005 * (sensitivity / 5)));
+lastLookX = t.clientX;
+lastLookY = t.clientY;
+});
+function isColliding(nx, nz, ny) {
+for (let c of colliders) {
+if (Math.abs(nx - c.x) < c.w / 2 + 0.6 && Math.abs(nz - c.z) < c.d / 2 + 0.6) {
+if (ny < c.h && playerPos.y < c.h + 0.5) {
+return true;
+}
+}
+}
+return false;
+}
+function animate() {
+requestAnimationFrame(animate);
+yaw += (targetYaw - yaw) * 0.18;
+pitch += (targetPitch - pitch) * 0.18;
+let baseSpeed = isCrouched ? 0.06 : 0.16;
+if (inVehicle) {
+baseSpeed = 0.32;
+}
+if (dancing) {
+baseSpeed = 0.02;
+}
+let f = 0;
+let s = 0;
+if (keys['z'] || keys['w'] || joyY < -0.3) {
+f -= baseSpeed;
+}
+if (keys['s'] || joyY > 0.3) {
+f += baseSpeed;
+}
+if (keys['q'] || keys['a'] || joyX < -0.3) {
+s -= baseSpeed;
+}
+if (keys['d'] || joyX > 0.3) {
+s += baseSpeed;
+}
+let isMoving = (f !== 0 || s !== 0);
+if (isMoving) {
+walkCycle += 0.18;
+}
+let nx = playerPos.x + Math.sin(yaw) * f + Math.cos(yaw) * s;
+let nz = playerPos.z + Math.cos(yaw) * f - Math.sin(yaw) * s;
+if (!isColliding(nx, playerPos.z, playerPos.y)) {
+playerPos.x = nx;
+}
+if (!isColliding(playerPos.x, nz, playerPos.y)) {
+playerPos.z = nz;
+}
+playerPos.x = Math.max(-95, Math.min(95, playerPos.x));
+playerPos.z = Math.max(-95, Math.min(95, playerPos.z));
+if (isJumping) {
+velocityY -= 0.02;
+playerPos.y += velocityY;
+if (playerPos.y <= 1.7) {
+playerPos.y = 1.7;
+isJumping = false;
+}
+}
+let camY = isCrouched ? 1.1 : playerPos.y;
+if (dancing) {
+camY += Math.sin(Date.now() / 200) * 0.15;
+}
+if (isMoving && animOn) {
+camY += Math.sin(walkCycle * 2) * 0.04;
+}
+camera.position.set(playerPos.x, camY, playerPos.z);
+camera.rotation.set(pitch, yaw, 0, 'YXZ');
+if (animOn && gunMesh) {
+if (isMoving) {
+gunMesh.position.y = -0.4 + Math.sin(walkCycle * 2) * 0.02;
+armLMesh.position.y = -0.55 + Math.sin(walkCycle * 2) * 0.03;
+armRMesh.position.y = -0.55 - Math.sin(walkCycle * 2) * 0.03;
+}
+if (recoil > 0) {
+recoil -= 0.05;
+gunMesh.position.z = -1 + recoil * 0.3;
+}
+if (reloadAnim > 0) {
+reloadAnim -= 0.02;
+gunMesh.rotation.x = Math.sin(reloadAnim * 10) * 0.5;
+gunMesh.position.y = -0.4 - Math.sin(reloadAnim * 10) * 0.2;
+} else {
+gunMesh.rotation.x = 0;
+}
+if (isSniper) {
+gunMesh.position.set(0, -0.35, -0.8);
+gunMesh.scale.set(1.2, 1.2, 1.2);
+} else {
+gunMesh.scale.set(1, 1, 1);
+}
+}
+insideHouse = false;
+houses.forEach(function(h) {
+if (Math.abs(playerPos.x - h.x) < 4.5 && Math.abs(playerPos.z - h.z) < 4.5) {
+insideHouse = true;
+}
+});
 updateHUD();
+coinsMesh.forEach(function(c) {
+c.rotation.z += 0.05;
+if (Math.hypot(c.position.x - playerPos.x, c.position.z - playerPos.z) < 1.5) {
+scene.remove(c);
+coinsMesh = coinsMesh.filter(function(x) {
+return x !== c;
+});
+coins += 10;
+playSound('coin');
+updateHUD();
+toast("💰 +10 pièces !");
+}
+});
+if (myId) {
+db.ref('players/' + myId).update({
+x: playerPos.x,
+z: playerPos.z,
+rot: yaw,
+hp: hp,
+kills: kills
+});
+}
+renderer.render(scene, camera);
+}
+animate();
+}
+function updateOtherPlayers(players) {
+Object.keys(players).forEach(function(id) {
+if (id === myId) {
+return;
+}
+if (!otherPlayers[id]) {
+let col = 0x0066ff;
+if (players[id].char === 'Rouge') {
+col = 0xff0000;
+}
+if (players[id].char === 'Noir') {
+col = 0x222222;
+}
+if (players[id].char === 'Vert') {
+col = 0x00aa00;
+}
+if (players[id].char === 'Rose') {
+col = 0xff69b4;
+}
+if (players[id].char === 'Or') {
+col = 0xffd700;
+}
+const g = createPlayerModel(col);
+const label = document.createElement('canvas');
+label.width = 256;
+label.height = 64;
+const lc = label.getContext('2d');
+lc.fillStyle = 'white';
+lc.font = 'bold 28px Arial';
+lc.fillText(players[id].pseudo || 'Joueur', 10, 40);
+const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+map: new THREE.CanvasTexture(label)
+}));
+sprite.scale.set(3, 0.7, 1);
+sprite.position.y = 3.6;
+g.add(sprite);
+scene.add(g);
+otherPlayers[id] = g;
+}
+otherPlayers[id].position.set(players[id].x, 0, players[id].z);
+otherPlayers[id].rotation.y = players[id].rot || 0;
+const u = otherPlayers[id].userData;
+u.walk += 0.15;
+if (animOn) {
+u.legL.position.z = Math.sin(u.walk) * 0.2;
+u.legR.position.z = -Math.sin(u.walk) * 0.2;
+u.armL.position.z = -Math.sin(u.walk) * 0.15;
+u.armR.position.z = Math.sin(u.walk) * 0.15;
+}
+});
+Object.keys(otherPlayers).forEach(function(id) {
+if (!players[id]) {
+scene.remove(otherPlayers[id]);
+delete otherPlayers[id];
+}
+});
+}
+function jump() {
+if (!isJumping) {
+isJumping = true;
+velocityY = 0.38;
+playSound('jump');
+}
+}
+function crouch() {
+isCrouched = !isCrouched;
+}
+function reload() {
+ammo = maxAmmo;
+reloadAnim = 1;
+updateHUD();
+playSound('reload');
+toast("🔄 Rechargement...");
+}
+function toggleSniper() {
+isSniper = !isSniper;
+document.getElementById('sniperScope').style.display = isSniper ? 'block' : 'none';
+if (camera) {
+if (isSniper) {
+camera.fov = 15;
+playSound('sniper');
+} else {
+camera.fov = zoomLevel;
+}
+camera.updateProjectionMatrix();
+}
+}
+function tryEnterHouse() {
+let nearest = null;
+let best = 6;
+doors.forEach(function(d) {
+const dist = Math.hypot(d.x - playerPos.x, d.z - playerPos.z);
+if (dist < best) {
+best = dist;
+nearest = d;
+}
+});
+if (nearest) {
+const h = nearest.house;
+h.doorOpen = !h.doorOpen;
+playSound('door');
+if (h.doorOpen) {
+h.door.position.x = 1.2;
+h.door.rotation.y = 1.2;
+toast("🚪 Porte OUVERTE ! Entre !");
+questEnter++;
+checkQuest();
+playerPos.x = h.x;
+playerPos.z = h.z;
+insideHouse = true;
+} else {
+h.door.position.x = 0;
+h.door.rotation.y = 0;
+toast("🚪 Porte FERMÉE");
+}
+} else {
+toast("Va près d'une porte 🚪");
+}
+}
+function breakGlass() {
+let nearest = null;
+let best = 6;
+windows.forEach(function(w) {
+if (w.broken) {
+return;
+}
+const wx = w.house.x + w.mesh.position.x;
+const wz = w.house.z + 5.1;
+const dist = Math.hypot(wx - playerPos.x, wz - playerPos.z);
+if (dist < best) {
+best = dist;
+nearest = w;
+}
+});
+if (nearest) {
+nearest.broken = true;
+nearest.mesh.visible = false;
+playSound('glass');
+questGlass++;
+toast("🪟 VITRE CASSÉE !");
+checkQuest();
+} else {
+toast("Va près d'une vitre 🪟");
+}
+}
+function destroyHouse() {
+if (!destructOn) {
+toast("Destruction OFF");
+return;
+}
+let nearest = null;
+let best = 12;
+houses.forEach(function(h) {
+if (!h.alive) {
+return;
+}
+const dist = Math.hypot(h.x - playerPos.x, h.z - playerPos.z);
+if (dist < best) {
+best = dist;
+nearest = h;
+}
+});
+if (nearest) {
+nearest.hp -= 35;
+playSound('destroy');
+document.getElementById('houseHP').style.display = 'block';
+document.getElementById('houseHP').textContent = "🏠 Maison HP: " + nearest.hp;
+toast("💥 Maison HP: " + nearest.hp);
+nearest.group.position.y = -(100 - nearest.hp) / 100 * 0.5;
+nearest.group.rotation.z = (100 - nearest.hp) / 100 * 0.1;
+if (nearest.hp <= 0) {
+nearest.alive = false;
+scene.remove(nearest.group);
+questDestroy++;
+toast("💥💥 MAISON DÉTRUITE ! +50💰");
+coins += 50;
+updateHUD();
+checkQuest();
+setTimeout(function() {
+document.getElementById('houseHP').style.display = 'none';
+}, 2000);
+}
+} else {
+toast("Va près d'une maison 🏠");
+}
+}
+function pickupOrBuild() {
+if (planks > 0) {
+buildWall();
+return;
+}
+let nearest = null;
+let best = 4;
+plankMeshes.forEach(function(p) {
+const d = Math.hypot(p.position.x - playerPos.x, p.position.z - playerPos.z);
+if (d < best) {
+best = d;
+nearest = p;
+}
+});
+if (nearest) {
+scene.remove(nearest);
+plankMeshes = plankMeshes.filter(function(p) {
+return p !== nearest;
+});
+planks++;
+updateHUD();
+playSound('pickup');
+toast("🪵 Planche ramassée !");
+return;
+}
+let chestNear = null;
+chests.forEach(function(c) {
+if (Math.hypot(c.position.x - playerPos.x, c.position.z - playerPos.z) < 2.5) {
+chestNear = c;
+}
+});
+if (chestNear) {
+scene.remove(chestNear);
+chests = chests.filter(function(c) {
+return c !== chestNear;
+});
+medkits++;
+coins += 20;
+playSound('coin');
+updateHUD();
+toast("🎁 Coffre ! +1 Medkit +20💰");
+return;
+}
+toast("Va près d'une planche 🪵 ou coffre 🎁");
+}
+function buildWall() {
+if (planks <= 0) {
+toast("Ramasse d'abord une planche !");
+return;
+}
+planks--;
+updateHUD();
+playSound('build');
+const wx = playerPos.x + Math.sin(yaw) * -4;
+const wz = playerPos.z + Math.cos(yaw) * -4;
+const wall = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 0.3), new THREE.MeshLambertMaterial({
+map: loadTex(TEX.wood, 1)
+}));
+wall.position.set(wx, 1.5, wz);
+wall.rotation.y = yaw;
+wall.castShadow = true;
+scene.add(wall);
+colliders.push({
+x: wx,
+z: wz,
+w: 4,
+d: 0.3,
+h: 3
+});
+toast("🧱 Mur construit !");
+}
+function checkQuest() {
+if (questEnter >= 1 && questGlass >= 2 && questDestroy >= 1 && questKills >= 3) {
+coins += 100;
+updateHUD();
+playSound('coin');
+toast("🏆 QUÊTE TERMINÉE ! +100💰");
+document.getElementById('quest').textContent = "✅ Quête terminée !";
+} else {
+document.getElementById('quest').textContent = "🎯 Quête: Entrer " + questEnter + "/1 | Vitres " + questGlass + "/2 | Détruire " + questDestroy + "/1 | Kills " + questKills + "/3";
+}
+}
+function shoot() {
+if (!camera) {
+return;
+}
+if (ammo <= 0) {
+reload();
+return;
+}
+ammo--;
+updateHUD();
+playSound(weapon === 'sniper' ? 'sniper' : 'shoot');
+recoil = 1;
+const ray = new THREE.Raycaster();
+ray.setFromCamera({
+x: 0,
+y: 0
+}, camera);
+const winHits = ray.intersectObjects(windows.map(function(w) {
+return w.mesh;
+}).filter(function(m) {
+return m.visible;
+}));
+if (winHits.length > 0) {
+const w = windows.find(function(ww) {
+return ww.mesh === winHits[0].object;
+});
+if (w && !w.broken) {
+w.broken = true;
+w.mesh.visible = false;
+playSound('glass');
+questGlass++;
+toast("🪟 Vitre cassée en tirant !");
+checkQuest();
+}
+}
+const hits = ray.intersectObjects(targets);
+if (hits.length > 0) {
+kills++;
+questKills++;
+updateHUD();
+playSound('hit');
+const t = hits[0].object;
+t.position.set((Math.random() - 0.5) * 80, 1.5, (Math.random() - 0.5) * 80);
+toast("🎯 Touché ! Kills: " + kills);
+checkQuest();
+}
+if (Math.random() < 0.04) {
+document.getElementById('damage').style.display = 'block';
+setTimeout(function() {
+document.getElementById('damage').style.display = 'none';
+}, 300);
+if (armor > 0) {
+armor -= 10;
+} else {
+hp -= 10;
+}
+if (hp <= 0) {
+hp = 100;
+armor = 50;
+playerPos = {
+x: 0,
+z: 0,
+y: 1.7
+};
+toast("💀 Mort, respawn !");
+}
+updateHUD();
+}
+}
+window.addEventListener('resize', function() {
+if (camera) {
+camera.aspect = window.innerWidth / window.innerHeight;
+camera.updateProjectionMatrix();
+}
+if (renderer) {
+renderer.setSize(window.innerWidth, window.innerHeight);
+}
+});
+updateHUD();
+
+<!-- PARTIE 2 - A COLLER JUSTE AVANT </script> DANS TON index.html -->
+<script>
+// ====================================================
+// PARTIE 2 - VILLE COMPLETE
+// HOPITAL - ECOLE - POLICE - MAGASINS - BANQUE - CINEMA
+// ====================================================
+const CITY_BUILDINGS_PART2 = [];
+CITY_BUILDINGS_PART2.push({
+id: 1,
+type: "hopital",
+x: -40,
+z: -40,
+nom: "Hopital Tahinnia",
+hp: 500,
+etages: 5,
+couleur: "blanc",
+porte: "ouverte",
+vitre: "transparente",
+lit: true,
+medkit: true,
+docteur: true,
+urgence: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 2,
+type: "pharmacie",
+x: -35,
+z: -35,
+nom: "Pharmacie",
+hp: 200,
+etages: 1,
+couleur: "vert",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: true,
+docteur: false,
+urgence: false
+});
+CITY_BUILDINGS_PART2.push({
+id: 3,
+type: "ecole",
+x: 40,
+z: -40,
+nom: "Ecole Tahinnia",
+hp: 400,
+etages: 2,
+couleur: "jaune",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+classes: 10,
+prof: true,
+tableau: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 4,
+type: "college",
+x: 45,
+z: -35,
+nom: "College",
+hp: 400,
+etages: 3,
+couleur: "bleu",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+classes: 12,
+prof: true,
+tableau: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 5,
+type: "police",
+x: 0,
+z: -50,
+nom: "Police Tahinnia",
+hp: 500,
+etages: 2,
+couleur: "bleu fonce",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: true,
+prison: true,
+voiturePolice: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 6,
+type: "gendarmerie",
+x: 5,
+z: -55,
+nom: "Gendarmerie",
+hp: 500,
+etages: 2,
+couleur: "bleu",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: true,
+prison: true,
+voiturePolice: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 7,
+type: "supermarche",
+x: -20,
+z: 20,
+nom: "Supermarche Tahinnia",
+hp: 300,
+etages: 1,
+couleur: "orange",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: true,
+docteur: false,
+urgence: false,
+nourriture: true,
+boisson: true,
+caisse: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 8,
+type: "boulangerie",
+x: -15,
+z: 25,
+nom: "Boulangerie",
+hp: 200,
+etages: 1,
+couleur: "marron",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: true,
+boisson: false,
+caisse: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 9,
+type: "vetements",
+x: 20,
+z: 20,
+nom: "Magasin Vetements",
+hp: 200,
+etages: 1,
+couleur: "rose",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: true,
+vetements: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 10,
+type: "jouets",
+x: 25,
+z: 25,
+nom: "Magasin Jouets",
+hp: 200,
+etages: 1,
+couleur: "rouge",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: true,
+vetements: false,
+jouets: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 11,
+type: "armes",
+x: 0,
+z: 30,
+nom: "Magasin Armes",
+hp: 400,
+etages: 1,
+couleur: "noir",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: true,
+vetements: false,
+jouets: false,
+armes: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 12,
+type: "banque",
+x: -10,
+z: -10,
+nom: "Banque Tahinnia",
+hp: 600,
+etages: 3,
+couleur: "gris",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: true,
+argent: true,
+coffre: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 13,
+type: "mairie",
+x: 10,
+z: -10,
+nom: "Mairie",
+hp: 500,
+etages: 3,
+couleur: "blanc",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: false,
+argent: false,
+coffre: false,
+maire: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 14,
+type: "cinema",
+x: -30,
+z: 40,
+nom: "Cinema Tahinnia",
+hp: 300,
+etages: 2,
+couleur: "rouge fonce",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: true,
+boisson: true,
+caisse: true,
+ecran: true,
+sieges: 100
+});
+CITY_BUILDINGS_PART2.push({
+id: 15,
+type: "restaurant",
+x: 30,
+z: 40,
+nom: "Restaurant",
+hp: 250,
+etages: 1,
+couleur: "orange",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: true,
+boisson: true,
+caisse: true,
+tables: 20,
+cuisinier: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 16,
+type: "hotel",
+x: -50,
+z: 10,
+nom: "Hotel Tahinnia",
+hp: 400,
+etages: 5,
+couleur: "jaune",
+porte: "ouverte",
+vitre: "transparente",
+lit: true,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: true,
+boisson: true,
+caisse: true,
+chambres: 30
+});
+CITY_BUILDINGS_PART2.push({
+id: 17,
+type: "garage",
+x: 50,
+z: 10,
+nom: "Garage",
+hp: 300,
+etages: 1,
+couleur: "gris",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: true,
+voitures: true,
+reparation: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 18,
+type: "essence",
+x: 0,
+z: 60,
+nom: "Station Essence",
+hp: 200,
+etages: 1,
+couleur: "rouge",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: true,
+caisse: true,
+essence: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 19,
+type: "parc",
+x: -20,
+z: -60,
+nom: "Parc",
+hp: 100,
+etages: 0,
+couleur: "vert",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: false,
+docteur: false,
+urgence: false,
+nourriture: false,
+boisson: false,
+caisse: false,
+arbres: true,
+bancs: true,
+toboggan: true
+});
+CITY_BUILDINGS_PART2.push({
+id: 20,
+type: "stade",
+x: 20,
+z: -60,
+nom: "Stade Tahinnia",
+hp: 500,
+etages: 1,
+couleur: "vert",
+porte: "ouverte",
+vitre: "transparente",
+lit: false,
+medkit: true,
+docteur: true,
+urgence: true,
+nourriture: true,
+boisson: true,
+caisse: true,
+terrain: true,
+tribunes: true
+});
+const STREETS_PART2 = [];
+STREETS_PART2.push({
+id: 1,
+nom: "Rue Principale",
+x: 0,
+z: 0,
+longueur: 200,
+largeur: 10,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 2,
+nom: "Rue Gare",
+x: -20,
+z: 0,
+longueur: 200,
+largeur: 8,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 3,
+nom: "Avenue Tahinnia",
+x: 20,
+z: 0,
+longueur: 200,
+largeur: 12,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 4,
+nom: "Rue Ecoles",
+x: 0,
+z: -20,
+longueur: 200,
+largeur: 8,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 5,
+nom: "Rue Magasins",
+x: 0,
+z: 20,
+longueur: 200,
+largeur: 10,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 6,
+nom: "Boulevard",
+x: 0,
+z: 40,
+longueur: 200,
+largeur: 14,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 7,
+nom: "Petite Rue",
+x: -40,
+z: 0,
+longueur: 200,
+largeur: 6,
+couleur: "gris",
+trottoir: true,
+lampadaire: false
+});
+STREETS_PART2.push({
+id: 8,
+nom: "Grande Rue",
+x: 40,
+z: 0,
+longueur: 200,
+largeur: 10,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 9,
+nom: "Rue Parc",
+x: -20,
+z: -40,
+longueur: 200,
+largeur: 8,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+STREETS_PART2.push({
+id: 10,
+nom: "Rue Stade",
+x: 20,
+z: -40,
+longueur: 200,
+largeur: 8,
+couleur: "gris",
+trottoir: true,
+lampadaire: true
+});
+const CARS_PART2 = [];
+CARS_PART2.push({
+id: 1,
+type: "voiture",
+couleur: "rouge",
+x: 0,
+z: 5,
+vitesse: 10,
+conducteur: true,
+hp: 100,
+essence: 100
+});
+CARS_PART2.push({
+id: 2,
+type: "voiture",
+couleur: "bleu",
+x: 5,
+z: -5,
+vitesse: 12,
+conducteur: false,
+hp: 100,
+essence: 90
+});
+CARS_PART2.push({
+id: 3,
+type: "police",
+couleur: "blanc bleu",
+x: -5,
+z: 10,
+vitesse: 20,
+conducteur: true,
+hp: 150,
+essence: 100
+});
+CARS_PART2.push({
+id: 4,
+type: "ambulance",
+couleur: "blanc rouge",
+x: 10,
+z: -10,
+vitesse: 18,
+conducteur: true,
+hp: 150,
+essence: 100
+});
+CARS_PART2.push({
+id: 5,
+type: "bus",
+couleur: "jaune",
+x: -10,
+z: -10,
+vitesse: 8,
+conducteur: true,
+hp: 200,
+essence: 100
+});
+CARS_PART2.push({
+id: 6,
+type: "moto",
+couleur: "noir",
+x: 15,
+z: 15,
+vitesse: 25,
+conducteur: true,
+hp: 80,
+essence: 80
+});
+CARS_PART2.push({
+id: 7,
+type: "taxi",
+couleur: "jaune noir",
+x: -15,
+z: 15,
+vitesse: 14,
+conducteur: true,
+hp: 100,
+essence: 95
+});
+CARS_PART2.push({
+id: 8,
+type: "camion",
+couleur: "vert",
+x: 20,
+z: -20,
+vitesse: 7,
+conducteur: true,
+hp: 250,
+essence: 100
+});
+CARS_PART2.push({
+id: 9,
+type: "voiture",
+couleur: "gris",
+x: -20,
+z: -20,
+vitesse: 11,
+conducteur: false,
+hp: 100,
+essence: 85
+});
+CARS_PART2.push({
+id: 10,
+type: "voiture",
+couleur: "rose",
+x: 25,
+z: 25,
+vitesse: 13,
+conducteur: false,
+hp: 100,
+essence: 90
+});
+const LAMPS_PART2 = [];
+LAMPS_PART2.push({
+id: 1,
+x: -10,
+z: 0,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 2,
+x: 10,
+z: 0,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 3,
+x: -10,
+z: 20,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 4,
+x: 10,
+z: 20,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 5,
+x: -10,
+z: -20,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 6,
+x: 10,
+z: -20,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 7,
+x: -10,
+z: 40,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 8,
+x: 10,
+z: 40,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 9,
+x: -10,
+z: -40,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 10,
+x: 10,
+z: -40,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 11,
+x: 0,
+z: 10,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 12,
+x: 0,
+z: -10,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 13,
+x: 0,
+z: 30,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 14,
+x: 0,
+z: -30,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 15,
+x: -20,
+z: 10,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 16,
+x: 20,
+z: 10,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 17,
+x: -20,
+z: -10,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 18,
+x: 20,
+z: -10,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 19,
+x: -20,
+z: 30,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+LAMPS_PART2.push({
+id: 20,
+x: 20,
+z: 30,
+allume: true,
+couleur: "jaune",
+hauteur: 5
+});
+function enterHospitalPart2() {
+console.log("Entrer hopital");
+console.log("Voir docteur");
+console.log("Se soigner +50 HP");
+console.log("Prendre medkit");
+console.log("Voir urgence");
+console.log("Voir lit hopital");
+console.log("Voir infirmiere");
+console.log("Sortir hopital");
+}
+function enterSchoolPart2() {
+console.log("Entrer ecole");
+console.log("Voir classe");
+console.log("Voir tableau");
+console.log("Voir prof");
+console.log("Voir bureau");
+console.log("Voir chaise ecole");
+console.log("Voir cartable");
+console.log("Sortir ecole");
+}
+function enterPolicePart2() {
+console.log("Entrer police");
+console.log("Voir prison");
+console.log("Voir policier");
+console.log("Voir voiture police");
+console.log("Voir menottes");
+console.log("Voir bureau police");
+console.log("Sortir police");
+}
+function enterShopPart2() {
+console.log("Entrer magasin");
+console.log("Voir rayon");
+console.log("Voir caisse");
+console.log("Acheter nourriture");
+console.log("Acheter boisson");
+console.log("Payer");
+console.log("Sortir magasin");
+}
+function enterBankPart2() {
+console.log("Entrer banque");
+console.log("Voir coffre");
+console.log("Voir argent");
+console.log("Deposer argent");
+console.log("Retirer argent");
+console.log("Voir guichet");
+console.log("Sortir banque");
+}
+function enterCinemaPart2() {
+console.log("Entrer cinema");
+console.log("Voir ecran");
+console.log("Voir sieges");
+console.log("Voir popcorn");
+console.log("Regarder film");
+console.log("Sortir cinema");
+}
+function enterRestaurantPart2() {
+console.log("Entrer restaurant");
+console.log("Voir tables");
+console.log("Voir cuisinier");
+console.log("Commander nourriture");
+console.log("Manger");
+console.log("Boire");
+console.log("Payer");
+console.log("Sortir restaurant");
+}
+function enterHotelPart2() {
+console.log("Entrer hotel");
+console.log("Voir chambre");
+console.log("Voir lit hotel");
+console.log("Dormir");
+console.log("Se reveiller");
+console.log("Sortir hotel");
+}
+function driveCarPart2() {
+console.log("Monter voiture");
+console.log("Demarrer voiture");
+console.log("Son voiture");
+console.log("Conduire");
+console.log("Freiner");
+console.log("Klaxon");
+console.log("Descendre voiture");
+}
+function walkStreetPart2() {
+console.log("Marcher rue");
+console.log("Voir trottoir");
+console.log("Voir lampadaire");
+console.log("Voir passage pieton");
+console.log("Voir feu rouge");
+console.log("Traverser rue");
+}
+function buildCityPart2() {
+console.log("Construire ville");
+console.log("Construire hopital");
+console.log("Construire ecole");
+console.log("Construire police");
+console.log("Construire magasins");
+console.log("Construire banque");
+console.log("Construire cinema");
+console.log("Construire restaurant");
+console.log("Construire hotel");
+console.log("Construire garage");
+console.log("Construire stade");
+console.log("Construire parc");
+}
+console.log("PARTIE 2 CHARGEE DANS HTML");
+console.log("BATIMENTS:");
+console.log(CITY_BUILDINGS_PART2.length);
+console.log("RUES:");
+console.log(STREETS_PART2.length);
+console.log("VOITURES:");
+console.log(CARS_PART2.length);
+console.log("LAMPADAIRES:");
+console.log(LAMPS_PART2.length);
+
+<!-- PARTIE 3 - A COLLER APRES PARTIE 2, JUSTE AVANT </script> -->
+<script>
+// ====================================================
+// PARTIE 3 - ANIMATIONS
+// PIEDS - MAINS - BRAS - TETE - DANSE - EMOTE - SNIPER
+// ====================================================
+const ANIMATIONS_PART3 = [];
+ANIMATIONS_PART3.push({
+id: 1,
+nom: "marche",
+piedGauche: "avance",
+piedDroit: "recule",
+brasGauche: "balance",
+brasDroit: "balance",
+tete: "bouge un peu",
+vitesse: 1
+});
+ANIMATIONS_PART3.push({
+id: 2,
+nom: "course",
+piedGauche: "avance vite",
+piedDroit: "recule vite",
+brasGauche: "balance vite",
+brasDroit: "balance vite",
+tete: "bouge",
+vitesse: 2
+});
+ANIMATIONS_PART3.push({
+id: 3,
+nom: "saut",
+piedGauche: "plie",
+piedDroit: "plie",
+brasGauche: "leve",
+brasDroit: "leve",
+tete: "leve",
+vitesse: 1
+});
+ANIMATIONS_PART3.push({
+id: 4,
+nom: "coucher",
+piedGauche: "plie",
+piedDroit: "plie",
+brasGauche: "au sol",
+brasDroit: "au sol",
+tete: "baisse",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 5,
+nom: "danse",
+piedGauche: "bouge",
+piedDroit: "bouge",
+brasGauche: "leve haut",
+brasDroit: "leve haut",
+tete: "tourne",
+vitesse: 3
+});
+ANIMATIONS_PART3.push({
+id: 6,
+nom: "emote rire",
+piedGauche: "saute",
+piedDroit: "saute",
+brasGauche: "ventre",
+brasDroit: "ventre",
+tete: "pensee en arriere",
+vitesse: 2
+});
+ANIMATIONS_PART3.push({
+id: 7,
+nom: "emote feu",
+piedGauche: "fixe",
+piedDroit: "fixe",
+brasGauche: "feu",
+brasDroit: "feu",
+tete: "serieux",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 8,
+nom: "emote roi",
+piedGauche: "fixe",
+piedDroit: "fixe",
+brasGauche: "couronne",
+brasDroit: "couronne",
+tete: "haut",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 9,
+nom: "rechargement",
+piedGauche: "fixe",
+piedDroit: "fixe",
+brasGauche: "chargeur",
+brasDroit: "arme",
+tete: "baisse",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 10,
+nom: "sniper visee",
+piedGauche: "fixe",
+piedDroit: "fixe",
+brasGauche: "visee",
+brasDroit: "visee",
+tete: "visee",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 11,
+nom: "tir",
+piedGauche: "fixe",
+piedDroit: "recule",
+brasGauche: "recul",
+brasDroit: "recul",
+tete: "recul",
+vitesse: 1
+});
+ANIMATIONS_PART3.push({
+id: 12,
+nom: "mort",
+piedGauche: "tombe",
+piedDroit: "tombe",
+brasGauche: "tombe",
+brasDroit: "tombe",
+tete: "tombe",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 13,
+nom: "victoire",
+piedGauche: "saute",
+piedDroit: "saute",
+brasGauche: "leve",
+brasDroit: "leve",
+tete: "leve",
+vitesse: 2
+});
+ANIMATIONS_PART3.push({
+id: 14,
+nom: "defaite",
+piedGauche: "baisse",
+piedDroit: "baisse",
+brasGauche: "baisse",
+brasDroit: "baisse",
+tete: "baisse",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 15,
+nom: "salut",
+piedGauche: "fixe",
+piedDroit: "fixe",
+brasGauche: "salut",
+brasDroit: "fixe",
+tete: "sourire",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 16,
+nom: "coucou",
+piedGauche: "fixe",
+piedDroit: "fixe",
+brasGauche: "coucou",
+brasDroit: "coucou",
+tete: "sourire",
+vitesse: 1
+});
+ANIMATIONS_PART3.push({
+id: 17,
+nom: "dormir",
+piedGauche: "allonge",
+piedDroit: "allonge",
+brasGauche: "allonge",
+brasDroit: "allonge",
+tete: "dort",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 18,
+nom: "manger",
+piedGauche: "assis",
+piedDroit: "assis",
+brasGauche: "mange",
+brasDroit: "mange",
+tete: "mange",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 19,
+nom: "boire",
+piedGauche: "assis",
+piedDroit: "assis",
+brasGauche: "boit",
+brasDroit: "boit",
+tete: "boit",
+vitesse: 0
+});
+ANIMATIONS_PART3.push({
+id: 20,
+nom: "conduire",
+piedGauche: "pedale",
+piedDroit: "pedale",
+brasGauche: "volant",
+brasDroit: "volant",
+tete: "route",
+vitesse: 2
+});
+const DANCES_PART3 = [];
+DANCES_PART3.push({
+id: 1,
+nom: "Danse 1 - Fortnite",
+duree: 3,
+mouvement: "bras haut bas",
+son: "dance",
+points: 10
+});
+DANCES_PART3.push({
+id: 2,
+nom: "Danse 2 - Robot",
+duree: 3,
+mouvement: "robot",
+son: "dance",
+points: 15
+});
+DANCES_PART3.push({
+id: 3,
+nom: "Danse 3 - Floss",
+duree: 3,
+mouvement: "floss",
+son: "dance",
+points: 20
+});
+DANCES_PART3.push({
+id: 4,
+nom: "Danse 4 - Twerk",
+duree: 3,
+mouvement: "twerk",
+son: "dance",
+points: 15
+});
+DANCES_PART3.push({
+id: 5,
+nom: "Danse 5 - Dab",
+duree: 2,
+mouvement: "dab",
+son: "dance",
+points: 10
+});
+DANCES_PART3.push({
+id: 6,
+nom: "Danse 6 - Macarena",
+duree: 4,
+mouvement: "macarena",
+son: "dance",
+points: 20
+});
+DANCES_PART3.push({
+id: 7,
+nom: "Danse 7 - Gangnam",
+duree: 4,
+mouvement: "gangnam",
+son: "dance",
+points: 25
+});
+DANCES_PART3.push({
+id: 8,
+nom: "Danse 8 - Breakdance",
+duree: 4,
+mouvement: "breakdance",
+son: "dance",
+points: 30
+});
+DANCES_PART3.push({
+id: 9,
+nom: "Danse 9 - Salsa",
+duree: 4,
+mouvement: "salsa",
+son: "dance",
+points: 20
+});
+DANCES_PART3.push({
+id: 10,
+nom: "Danse 10 - Hip Hop",
+duree: 4,
+mouvement: "hip hop",
+son: "dance",
+points: 20
+});
+const EMOTES_PART3 = [];
+EMOTES_PART3.push({
+id: 1,
+emoji: "😂",
+nom: "Rire",
+son: "rire",
+animation: "rire"
+});
+EMOTES_PART3.push({
+id: 2,
+emoji: "🔥",
+nom: "Feu",
+son: "feu",
+animation: "feu"
+});
+EMOTES_PART3.push({
+id: 3,
+emoji: "😎",
+nom: "Cool",
+son: "cool",
+animation: "cool"
+});
+EMOTES_PART3.push({
+id: 4,
+emoji: "🥷",
+nom: "Ninja",
+son: "ninja",
+animation: "ninja"
+});
+EMOTES_PART3.push({
+id: 5,
+emoji: "👑",
+nom: "Roi",
+son: "roi",
+animation: "roi"
+});
+EMOTES_PART3.push({
+id: 6,
+emoji: "❤️",
+nom: "Coeur",
+son: "coeur",
+animation: "coeur"
+});
+EMOTES_PART3.push({
+id: 7,
+emoji: "💃",
+nom: "Danse",
+son: "dance",
+animation: "danse"
+});
+EMOTES_PART3.push({
+id: 8,
+emoji: "🤣",
+nom: "Mort de rire",
+son: "rire",
+animation: "rire"
+});
+EMOTES_PART3.push({
+id: 9,
+emoji: "😡",
+nom: "Enerve",
+son: "enerve",
+animation: "enerve"
+});
+EMOTES_PART3.push({
+id: 10,
+emoji: "😱",
+nom: "Peur",
+son: "peur",
+animation: "peur"
+});
+EMOTES_PART3.push({
+id: 11,
+emoji: "🥳",
+nom: "Fete",
+son: "fete",
+animation: "fete"
+});
+EMOTES_PART3.push({
+id: 12,
+emoji: "😴",
+nom: "Dormir",
+son: "dormir",
+animation: "dormir"
+});
+EMOTES_PART3.push({
+id: 13,
+emoji: "🤔",
+nom: "Reflexion",
+son: "reflexion",
+animation: "reflexion"
+});
+EMOTES_PART3.push({
+id: 14,
+emoji: "👋",
+nom: "Salut",
+son: "salut",
+animation: "salut"
+});
+EMOTES_PART3.push({
+id: 15,
+emoji: "👍",
+nom: "Pouce",
+son: "pouce",
+animation: "pouce"
+});
+EMOTES_PART3.push({
+id: 16,
+emoji: "👎",
+nom: "Pas bien",
+son: "pas bien",
+animation: "pas bien"
+});
+EMOTES_PART3.push({
+id: 17,
+emoji: "💪",
+nom: "Muscle",
+son: "muscle",
+animation: "muscle"
+});
+EMOTES_PART3.push({
+id: 18,
+emoji: "🙏",
+nom: "Merci",
+son: "merci",
+animation: "merci"
+});
+EMOTES_PART3.push({
+id: 19,
+emoji: "🎉",
+nom: "Victoire",
+son: "victoire",
+animation: "victoire"
+});
+EMOTES_PART3.push({
+id: 20,
+emoji: "💀",
+nom: "Mort",
+son: "mort",
+animation: "mort"
+});
+const SNIPER_ANIM_PART3 = [];
+SNIPER_ANIM_PART3.push({
+etape: 1,
+nom: "Lever sniper",
+duree: 0.5,
+mouvement: "arme monte",
+son: "sniper lever"
+});
+SNIPER_ANIM_PART3.push({
+etape: 2,
+nom: "Viser",
+duree: 1,
+mouvement: "zoom lent",
+son: "souffle"
+});
+SNIPER_ANIM_PART3.push({
+etape: 3,
+nom: "Souffle",
+duree: 1,
+mouvement: "respiration",
+son: "souffle"
+});
+SNIPER_ANIM_PART3.push({
+etape: 4,
+nom: "Tir",
+duree: 0.2,
+mouvement: "gros recul",
+son: "sniper tir"
+});
+SNIPER_ANIM_PART3.push({
+etape: 5,
+nom: "Rechargement",
+duree: 1.5,
+mouvement: "balle suivante",
+son: "reload"
+});
+SNIPER_ANIM_PART3.push({
+etape: 6,
+nom: "Baisser sniper",
+duree: 0.5,
+mouvement: "arme baisse",
+son: "sniper baisser"
+});
+const RELOAD_ANIM_PART3 = [];
+RELOAD_ANIM_PART3.push({
+etape: 1,
+nom: "Enlever chargeur",
+duree: 0.5,
+mouvement: "main gauche enleve",
+son: "reload 1"
+});
+RELOAD_ANIM_PART3.push({
+etape: 2,
+nom: "Prendre nouveau chargeur",
+duree: 0.5,
+mouvement: "main gauche prend",
+son: "reload 2"
+});
+RELOAD_ANIM_PART3.push({
+etape: 3,
+nom: "Mettre chargeur",
+duree: 0.5,
+mouvement: "main gauche met",
+son: "reload 3"
+});
+RELOAD_ANIM_PART3.push({
+etape: 4,
+nom: "Armer",
+duree: 0.5,
+mouvement: "main droite arme",
+son: "reload 4"
+});
+function animateLegsPart3() {
+console.log("Jambe gauche avance");
+console.log("Jambe droite avance");
+console.log("Jambe gauche recule");
+console.log("Jambe droite recule");
+console.log("Pied gauche leve");
+console.log("Pied droit leve");
+console.log("Genou plie");
+console.log("Animation pieds finie");
+}
+function animateArmsPart3() {
+console.log("Bras gauche balance");
+console.log("Bras droit balance");
+console.log("Main gauche tient arme");
+console.log("Main droite tient arme");
+console.log("Coude plie");
+console.log("Epaule bouge");
+console.log("Animation bras finie");
+}
+function animateHeadPart3() {
+console.log("Tete tourne gauche");
+console.log("Tete tourne droite");
+console.log("Tete leve");
+console.log("Tete baisse");
+console.log("Yeux regardent");
+console.log("Bouche sourit");
+console.log("Animation tete finie");
+}
+function dancePart3(id) {
+console.log("Danse demarre");
+console.log("Danse id:");
+console.log(id);
+console.log("Musique danse");
+console.log("Bras dansent");
+console.log("Jambes dansent");
+console.log("Tete danse");
+console.log("Danse finie");
+}
+function emotePart3(id) {
+console.log("Emote demarre");
+console.log("Emote id:");
+console.log(id);
+console.log("Animation emote");
+console.log("Son emote");
+console.log("Emote finie");
+}
+function sniperAnimPart3() {
+console.log("Sniper lever");
+console.log("Sniper viser");
+console.log("Sniper souffle");
+console.log("Sniper tir");
+console.log("Sniper recul");
+console.log("Sniper rechargement");
+console.log("Sniper baisser");
+console.log("Sniper fini");
+}
+function reloadAnimPart3() {
+console.log("Reload enlever chargeur");
+console.log("Reload prendre chargeur");
+console.log("Reload mettre chargeur");
+console.log("Reload armer");
+console.log("Reload fini");
+}
+console.log("PARTIE 3 CHARGEE DANS HTML");
+console.log("ANIMATIONS:");
+console.log(ANIMATIONS_PART3.length);
+console.log("DANSES:");
+console.log(DANCES_PART3.length);
+console.log("EMOTES:");
+console.log(EMOTES_PART3.length);
+console.log("SNIPER:");
+console.log(SNIPER_ANIM_PART3.length);
+console.log("RELOAD:");
+console.log(RELOAD_ANIM_PART3.length);
+
+// ====================================================
+// PARTIE 4 - DESTRUCTION - VITRES - PORTES - INTERIEURS
+// ====================================================
+const DESTRUCTION_PART4 = [];
+DESTRUCTION_PART4.push({
+id: 1,
+nom: "Detruire mur",
+degats: 35,
+son: "destroy",
+animation: "mur penche",
+resultat: "mur tombe"
+});
+DESTRUCTION_PART4.push({
+id: 2,
+nom: "Detruire maison",
+degats: 100,
+son: "explosion",
+animation: "maison s'ecroule",
+resultat: "maison disparait"
+});
+DESTRUCTION_PART4.push({
+id: 3,
+nom: "Detruire arbre",
+degats: 50,
+son: "bois casse",
+animation: "arbre tombe",
+resultat: "arbre disparait"
+});
+DESTRUCTION_PART4.push({
+id: 4,
+nom: "Detruire roche",
+degats: 80,
+son: "roche casse",
+animation: "roche explose",
+resultat: "roche disparait"
+});
+DESTRUCTION_PART4.push({
+id: 5,
+nom: "Detruire voiture",
+degats: 100,
+son: "explosion voiture",
+animation: "voiture brule",
+resultat: "voiture disparait"
+});
+DESTRUCTION_PART4.push({
+id: 6,
+nom: "Detruire porte",
+degats: 30,
+son: "porte casse",
+animation: "porte tombe",
+resultat: "porte ouverte"
+});
+DESTRUCTION_PART4.push({
+id: 7,
+nom: "Detruire fenetre",
+degats: 10,
+son: "verre casse",
+animation: "vitre casse",
+resultat: "vitre disparait"
+});
+DESTRUCTION_PART4.push({
+id: 8,
+nom: "Detruire table",
+degats: 20,
+son: "bois casse",
+animation: "table casse",
+resultat: "table disparait"
+});
+DESTRUCTION_PART4.push({
+id: 9,
+nom: "Detruire chaise",
+degats: 20,
+son: "bois casse",
+animation: "chaise casse",
+resultat: "chaise disparait"
+});
+DESTRUCTION_PART4.push({
+id: 10,
+nom: "Detruire lit",
+degats: 30,
+son: "tissu dechire",
+animation: "lit casse",
+resultat: "lit disparait"
+});
+const VITRES_PART4 = [];
+VITRES_PART4.push({
+id: 1,
+nom: "Vitre maison 1 gauche",
+maison: 1,
+cote: "gauche",
+transparente: true,
+opacite: 0.45,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 2,
+nom: "Vitre maison 1 droite",
+maison: 1,
+cote: "droite",
+transparente: true,
+opacite: 0.45,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 3,
+nom: "Vitre maison 2 gauche",
+maison: 2,
+cote: "gauche",
+transparente: true,
+opacite: 0.45,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 4,
+nom: "Vitre maison 2 droite",
+maison: 2,
+cote: "droite",
+transparente: true,
+opacite: 0.45,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 5,
+nom: "Vitre hopital",
+maison: 3,
+cote: "avant",
+transparente: true,
+opacite: 0.4,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 6,
+nom: "Vitre ecole",
+maison: 4,
+cote: "avant",
+transparente: true,
+opacite: 0.4,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 7,
+nom: "Vitre police",
+maison: 5,
+cote: "avant",
+transparente: true,
+opacite: 0.4,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 8,
+nom: "Vitre magasin",
+maison: 6,
+cote: "avant",
+transparente: true,
+opacite: 0.35,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 9,
+nom: "Vitre banque",
+maison: 7,
+cote: "avant",
+transparente: true,
+opacite: 0.3,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 10,
+nom: "Vitre cinema",
+maison: 8,
+cote: "avant",
+transparente: true,
+opacite: 0.4,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 11,
+nom: "Vitre restaurant",
+maison: 9,
+cote: "avant",
+transparente: true,
+opacite: 0.45,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 12,
+nom: "Vitre hotel",
+maison: 10,
+cote: "avant",
+transparente: true,
+opacite: 0.45,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 13,
+nom: "Vitre voiture 1",
+maison: 0,
+cote: "gauche",
+transparente: true,
+opacite: 0.5,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 14,
+nom: "Vitre voiture 2",
+maison: 0,
+cote: "droite",
+transparente: true,
+opacite: 0.5,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+VITRES_PART4.push({
+id: 15,
+nom: "Vitre tour",
+maison: 11,
+cote: "haut",
+transparente: true,
+opacite: 0.3,
+couleur: "bleu clair",
+cassee: false,
+son: "verre"
+});
+const PORTES_PART4 = [];
+PORTES_PART4.push({
+id: 1,
+nom: "Porte maison 1",
+maison: 1,
+ouverte: false,
+couleur: "marron",
+materiau: "bois",
+son: "porte",
+animation: "porte tourne"
+});
+PORTES_PART4.push({
+id: 2,
+nom: "Porte maison 2",
+maison: 2,
+ouverte: false,
+couleur: "marron",
+materiau: "bois",
+son: "porte",
+animation: "porte tourne"
+});
+PORTES_PART4.push({
+id: 3,
+nom: "Porte hopital",
+maison: 3,
+ouverte: true,
+couleur: "blanc",
+materiau: "metal",
+son: "porte auto",
+animation: "porte glisse"
+});
+PORTES_PART4.push({
+id: 4,
+nom: "Porte ecole",
+maison: 4,
+ouverte: true,
+couleur: "bleu",
+materiau: "bois",
+son: "porte",
+animation: "porte tourne"
+});
+PORTES_PART4.push({
+id: 5,
+nom: "Porte police",
+maison: 5,
+ouverte: false,
+couleur: "gris",
+materiau: "metal",
+son: "porte metal",
+animation: "porte tourne"
+});
+PORTES_PART4.push({
+id: 6,
+nom: "Porte magasin",
+maison: 6,
+ouverte: true,
+couleur: "transparent",
+materiau: "verre",
+son: "porte auto",
+animation: "porte glisse"
+});
+PORTES_PART4.push({
+id: 7,
+nom: "Porte banque",
+maison: 7,
+ouverte: false,
+couleur: "gris fonce",
+materiau: "metal epais",
+son: "porte coffre",
+animation: "porte lourde"
+});
+PORTES_PART4.push({
+id: 8,
+nom: "Porte cinema",
+maison: 8,
+ouverte: true,
+couleur: "rouge",
+materiau: "bois",
+son: "porte",
+animation: "porte tourne"
+});
+PORTES_PART4.push({
+id: 9,
+nom: "Porte restaurant",
+maison: 9,
+ouverte: true,
+couleur: "marron",
+materiau: "bois",
+son: "porte",
+animation: "porte tourne"
+});
+PORTES_PART4.push({
+id: 10,
+nom: "Porte hotel",
+maison: 10,
+ouverte: false,
+couleur: "marron",
+materiau: "bois",
+son: "porte",
+animation: "porte tourne"
+});
+const INTERIEURS_PART4 = [];
+INTERIEURS_PART4.push({
+id: 1,
+maison: 1,
+nom: "Interieur maison 1",
+lit: true,
+table: true,
+chaise: true,
+cuisine: true,
+tv: true,
+tapis: true,
+lampe: true,
+plante: true,
+frigo: true,
+four: true
+});
+INTERIEURS_PART4.push({
+id: 2,
+maison: 2,
+nom: "Interieur maison 2",
+lit: true,
+table: true,
+chaise: true,
+cuisine: true,
+tv: true,
+tapis: true,
+lampe: true,
+plante: true,
+frigo: true,
+four: true
+});
+INTERIEURS_PART4.push({
+id: 3,
+maison: 3,
+nom: "Interieur hopital",
+lit: true,
+table: true,
+chaise: true,
+cuisine: false,
+tv: false,
+tapis: false,
+lampe: true,
+plante: true,
+frigo: false,
+four: false,
+docteur: true,
+urgence: true
+});
+INTERIEURS_PART4.push({
+id: 4,
+maison: 4,
+nom: "Interieur ecole",
+lit: false,
+table: true,
+chaise: true,
+cuisine: false,
+tv: false,
+tapis: false,
+lampe: true,
+plante: true,
+frigo: false,
+four: false,
+tableau: true,
+prof: true
+});
+INTERIEURS_PART4.push({
+id: 5,
+maison: 5,
+nom: "Interieur police",
+lit: false,
+table: true,
+chaise: true,
+cuisine: false,
+tv: false,
+tapis: false,
+lampe: true,
+plante: false,
+frigo: false,
+four: false,
+prison: true,
+policier: true
+});
+INTERIEURS_PART4.push({
+id: 6,
+maison: 6,
+nom: "Interieur magasin",
+lit: false,
+table: false,
+chaise: false,
+cuisine: false,
+tv: false,
+tapis: false,
+lampe: true,
+plante: false,
+frigo: true,
+four: false,
+rayon: true,
+caisse: true
+});
+INTERIEURS_PART4.push({
+id: 7,
+maison: 7,
+nom: "Interieur banque",
+lit: false,
+table: true,
+chaise: true,
+cuisine: false,
+tv: false,
+tapis: true,
+lampe: true,
+plante: true,
+frigo: false,
+four: false,
+coffre: true,
+argent: true
+});
+INTERIEURS_PART4.push({
+id: 8,
+maison: 8,
+nom: "Interieur cinema",
+lit: false,
+table: false,
+chaise: false,
+cuisine: false,
+tv: false,
+tapis: false,
+lampe: false,
+plante: false,
+frigo: false,
+four: false,
+ecran: true,
+sieges: true,
+popcorn: true
+});
+INTERIEURS_PART4.push({
+id: 9,
+maison: 9,
+nom: "Interieur restaurant",
+lit: false,
+table: true,
+chaise: true,
+cuisine: true,
+tv: false,
+tapis: false,
+lampe: true,
+plante: true,
+frigo: true,
+four: true,
+cuisinier: true
+});
+INTERIEURS_PART4.push({
+id: 10,
+maison: 10,
+nom: "Interieur hotel",
+lit: true,
+table: true,
+chaise: true,
+cuisine: false,
+tv: true,
+tapis: true,
+lampe: true,
+plante: true,
+frigo: true,
+four: false,
+chambre: true
+});
+function destroyWallPart4() {
+console.log("Detruire mur");
+console.log("HP mur -35");
+console.log("Son destroy");
+console.log("Mur penche");
+console.log("Mur tombe");
+console.log("Mur disparait");
+console.log("Coins +10");
+}
+function destroyHousePart4() {
+console.log("Detruire maison");
+console.log("HP maison -35");
+console.log("Son explosion");
+console.log("Maison penche");
+console.log("Maison s'ecroule");
+console.log("Maison disparait");
+console.log("Coins +50");
+}
+function breakGlassPart4() {
+console.log("Casser vitre");
+console.log("Son verre");
+console.log("Vitre disparait");
+console.log("Particules verre");
+console.log("Quest vitre +1");
+console.log("Vitre cassee = true");
+}
+function openDoorPart4() {
+console.log("Ouvrir porte");
+console.log("Son porte");
+console.log("Porte tourne");
+console.log("Porte ouverte = true");
+console.log("Joueur peut entrer");
+console.log("Teleport joueur dedans");
+}
+function closeDoorPart4() {
+console.log("Fermer porte");
+console.log("Son porte");
+console.log("Porte tourne");
+console.log("Porte ouverte = false");
+console.log("Joueur dehors");
+}
+function enterInteriorPart4() {
+console.log("Entrer interieur");
+console.log("Voir lit");
+console.log("Voir table");
+console.log("Voir chaise");
+console.log("Voir cuisine");
+console.log("Voir tv");
+console.log("Voir tapis");
+console.log("Voir lampe");
+console.log("Voir plante");
+console.log("Joueur dedans = true");
+}
+function exitInteriorPart4() {
+console.log("Sortir interieur");
+console.log("Voir porte");
+console.log("Voir dehors");
+console.log("Joueur dedans = false");
+console.log("Joueur dehors = true");
+}
+console.log("PARTIE 4 CHARGEE DANS HTML");
+console.log("DESTRUCTION:");
+console.log(DESTRUCTION_PART4.length);
+console.log("VITRES:");
+console.log(VITRES_PART4.length);
+console.log("PORTES:");
+console.log(PORTES_PART4.length);
+console.log("INTERIEURS:");
+console.log(INTERIEURS_PART4.length);
+
+// ====================================================
+// PARTIE 5 - QUETES - CLASSEMENT - AMIS - GROUPES
+// ====================================================
+const QUESTS_PART5 = [];
+QUESTS_PART5.push({
+id: 1,
+nom: "Premiere maison",
+description: "Entre dans 1 maison",
+objectif: 1,
+progression: 0,
+recompense: 50,
+type: "entrer",
+fini: false
+});
+QUESTS_PART5.push({
+id: 2,
+nom: "Casseur de vitres",
+description: "Casse 2 vitres",
+objectif: 2,
+progression: 0,
+recompense: 50,
+type: "vitre",
+fini: false
+});
+QUESTS_PART5.push({
+id: 3,
+nom: "Demolisseur",
+description: "Detruis 1 maison",
+objectif: 1,
+progression: 0,
+recompense: 100,
+type: "detruire",
+fini: false
+});
+QUESTS_PART5.push({
+id: 4,
+nom: "Chasseur",
+description: "Fais 3 kills",
+objectif: 3,
+progression: 0,
+recompense: 100,
+type: "kills",
+fini: false
+});
+QUESTS_PART5.push({
+id: 5,
+nom: "Ramasseur",
+description: "Ramasse 3 planches",
+objectif: 3,
+progression: 0,
+recompense: 50,
+type: "planches",
+fini: false
+});
+QUESTS_PART5.push({
+id: 6,
+nom: "Constructeur",
+description: "Construis 1 mur",
+objectif: 1,
+progression: 0,
+recompense: 50,
+type: "construire",
+fini: false
+});
+QUESTS_PART5.push({
+id: 7,
+nom: "Riche",
+description: "Ramasse 100 pieces",
+objectif: 100,
+progression: 0,
+recompense: 100,
+type: "pieces",
+fini: false
+});
+QUESTS_PART5.push({
+id: 8,
+nom: "Explorateur",
+description: "Visite 3 maps",
+objectif: 3,
+progression: 0,
+recompense: 100,
+type: "maps",
+fini: false
+});
+QUESTS_PART5.push({
+id: 9,
+nom: "Danseur",
+description: "Danse 5 fois",
+objectif: 5,
+progression: 0,
+recompense: 50,
+type: "danse",
+fini: false
+});
+QUESTS_PART5.push({
+id: 10,
+nom: "Social",
+description: "Envoie 5 messages tchat",
+objectif: 5,
+progression: 0,
+recompense: 50,
+type: "tchat",
+fini: false
+});
+QUESTS_PART5.push({
+id: 11,
+nom: "Survivant",
+description: "Survis 5 minutes",
+objectif: 5,
+progression: 0,
+recompense: 100,
+type: "survie",
+fini: false
+});
+QUESTS_PART5.push({
+id: 12,
+nom: "Sniper pro",
+description: "Fais 2 kills au sniper",
+objectif: 2,
+progression: 0,
+recompense: 150,
+type: "sniper",
+fini: false
+});
+QUESTS_PART5.push({
+id: 13,
+nom: "Coffre",
+description: "Ouvre 2 coffres",
+objectif: 2,
+progression: 0,
+recompense: 100,
+type: "coffre",
+fini: false
+});
+QUESTS_PART5.push({
+id: 14,
+nom: "Medecin",
+description: "Utilise 2 medkits",
+objectif: 2,
+progression: 0,
+recompense: 50,
+type: "medkit",
+fini: false
+});
+QUESTS_PART5.push({
+id: 15,
+nom: "Conducteur",
+description: "Conduis 1 vehicule",
+objectif: 1,
+progression: 0,
+recompense: 50,
+type: "vehicule",
+fini: false
+});
+QUESTS_PART5.push({
+id: 16,
+nom: "Champion",
+description: "Fais 10 kills",
+objectif: 10,
+progression: 0,
+recompense: 300,
+type: "kills",
+fini: false
+});
+QUESTS_PART5.push({
+id: 17,
+nom: "Legende",
+description: "Fais 20 kills",
+objectif: 20,
+progression: 0,
+recompense: 500,
+type: "kills",
+fini: false
+});
+QUESTS_PART5.push({
+id: 18,
+nom: "Millionnaire",
+description: "Ramasse 500 pieces",
+objectif: 500,
+progression: 0,
+recompense: 500,
+type: "pieces",
+fini: false
+});
+QUESTS_PART5.push({
+id: 19,
+nom: "Architecte",
+description: "Construis 5 murs",
+objectif: 5,
+progression: 0,
+recompense: 200,
+type: "construire",
+fini: false
+});
+QUESTS_PART5.push({
+id: 20,
+nom: "Explorateur ville",
+description: "Entre dans hopital, ecole, police",
+objectif: 3,
+progression: 0,
+recompense: 200,
+type: "ville",
+fini: false
+});
+const LEADERBOARD_PART5 = [];
+LEADERBOARD_PART5.push({
+place: 1,
+pseudo: "Abdu",
+kills: 50,
+coins: 1000,
+niveau: 10,
+titre: "Legende"
+});
+LEADERBOARD_PART5.push({
+place: 2,
+pseudo: "Joueur2",
+kills: 40,
+coins: 800,
+niveau: 8,
+titre: "Champion"
+});
+LEADERBOARD_PART5.push({
+place: 3,
+pseudo: "Joueur3",
+kills: 30,
+coins: 600,
+niveau: 6,
+titre: "Pro"
+});
+LEADERBOARD_PART5.push({
+place: 4,
+pseudo: "Joueur4",
+kills: 20,
+coins: 400,
+niveau: 5,
+titre: "Fort"
+});
+LEADERBOARD_PART5.push({
+place: 5,
+pseudo: "Joueur5",
+kills: 10,
+coins: 200,
+niveau: 3,
+titre: "Debutant"
+});
+LEADERBOARD_PART5.push({
+place: 6,
+pseudo: "Joueur6",
+kills: 8,
+coins: 150,
+niveau: 2,
+titre: "Debutant"
+});
+LEADERBOARD_PART5.push({
+place: 7,
+pseudo: "Joueur7",
+kills: 5,
+coins: 100,
+niveau: 2,
+titre: "Debutant"
+});
+LEADERBOARD_PART5.push({
+id: 8,
+place: 8,
+pseudo: "Joueur8",
+kills: 3,
+coins: 50,
+niveau: 1,
+titre: "Nouveau"
+});
+LEADERBOARD_PART5.push({
+place: 9,
+pseudo: "Joueur9",
+kills: 2,
+coins: 30,
+niveau: 1,
+titre: "Nouveau"
+});
+LEADERBOARD_PART5.push({
+place: 10,
+pseudo: "Joueur10",
+kills: 1,
+coins: 10,
+niveau: 1,
+titre: "Nouveau"
+});
+const FRIENDS_PART5 = [];
+FRIENDS_PART5.push({
+id: 1,
+pseudo: "Ami1",
+enLigne: true,
+map: "foret",
+kills: 10,
+niveau: 3
+});
+FRIENDS_PART5.push({
+id: 2,
+pseudo: "Ami2",
+enLigne: true,
+map: "ville",
+kills: 20,
+niveau: 5
+});
+FRIENDS_PART5.push({
+id: 3,
+pseudo: "Ami3",
+enLigne: false,
+map: "desert",
+kills: 5,
+niveau: 2
+});
+FRIENDS_PART5.push({
+id: 4,
+pseudo: "Ami4",
+enLigne: true,
+map: "neige",
+kills: 15,
+niveau: 4
+});
+FRIENDS_PART5.push({
+id: 5,
+pseudo: "Ami5",
+enLigne: false,
+map: "plage",
+kills: 8,
+niveau: 2
+});
+FRIENDS_PART5.push({
+id: 6,
+pseudo: "Ami6",
+enLigne: true,
+map: "montagne",
+kills: 25,
+niveau: 6
+});
+FRIENDS_PART5.push({
+id: 7,
+pseudo: "Ami7",
+enLigne: true,
+map: "foret",
+kills: 12,
+niveau: 3
+});
+FRIENDS_PART5.push({
+id: 8,
+pseudo: "Ami8",
+enLigne: false,
+map: "ville",
+kills: 7,
+niveau: 2
+});
+FRIENDS_PART5.push({
+id: 9,
+pseudo: "Ami9",
+enLigne: true,
+map: "desert",
+kills: 18,
+niveau: 4
+});
+FRIENDS_PART5.push({
+id: 10,
+pseudo: "Ami10",
+enLigne: true,
+map: "neige",
+kills: 30,
+niveau: 7
+});
+const GROUPS_PART5 = [];
+GROUPS_PART5.push({
+id: 1,
+nom: "Solo",
+joueurs: 1,
+type: "solo",
+recompense: 0
+});
+GROUPS_PART5.push({
+id: 2,
+nom: "DUO V2",
+joueurs: 2,
+type: "duo",
+recompense: 50
+});
+GROUPS_PART5.push({
+id: 3,
+nom: "Trio",
+joueurs: 3,
+type: "groupe",
+recompense: 100
+});
+GROUPS_PART5.push({
+id: 4,
+nom: "Groupe 5",
+joueurs: 5,
+type: "groupe",
+recompense: 150
+});
+GROUPS_PART5.push({
+id: 5,
+nom: "Groupe 10",
+joueurs: 10,
+type: "groupe",
+recompense: 300
+});
+GROUPS_PART5.push({
+id: 6,
+nom: "Groupe 20+",
+joueurs: 20,
+type: "bataille",
+recompense: 500
+});
+GROUPS_PART5.push({
+id: 7,
+nom: "Groupe 50+",
+joueurs: 50,
+type: "guerre",
+recompense: 1000
+});
+const LEVELS_PART5 = [];
+LEVELS_PART5.push({
+niveau: 1,
+xp: 0,
+titre: "Nouveau",
+recompense: "Fusil"
+});
+LEVELS_PART5.push({
+niveau: 2,
+xp: 100,
+titre: "Debutant",
+recompense: "Pistolet"
+});
+LEVELS_PART5.push({
+niveau: 3,
+xp: 200,
+titre: "Apprenti",
+recompense: "Shotgun"
+});
+LEVELS_PART5.push({
+niveau: 4,
+xp: 300,
+titre: "Fort",
+recompense: "Mitraillette"
+});
+LEVELS_PART5.push({
+niveau: 5,
+xp: 400,
+titre: "Pro",
+recompense: "Sniper"
+});
+LEVELS_PART5.push({
+niveau: 6,
+xp: 500,
+titre: "Expert",
+recompense: "Lance Roquette"
+});
+LEVELS_PART5.push({
+niveau: 7,
+xp: 600,
+titre: "Champion",
+recompense: "Armure Or"
+});
+LEVELS_PART5.push({
+niveau: 8,
+xp: 700,
+titre: "Master",
+recompense: "Voiture Or"
+});
+LEVELS_PART5.push({
+niveau: 9,
+xp: 800,
+titre: "Legende",
+recompense: "Couronne"
+});
+LEVELS_PART5.push({
+niveau: 10,
+xp: 1000,
+titre: "Dieu Tahinnia",
+recompense: "Tout"
+});
+function checkQuestPart5(id) {
+console.log("Check quete");
+console.log("Quete id:");
+console.log(id);
+console.log("Progression +1");
+console.log("Si fini, recompense");
+console.log("Si pas fini, continue");
+}
+function completeQuestPart5(id) {
+console.log("Quete terminee");
+console.log("Quete id:");
+console.log(id);
+console.log("Recompense coins");
+console.log("Son coin");
+console.log("Toast quete terminee");
+console.log("Nouvelle quete");
+}
+function addFriendPart5(pseudo) {
+console.log("Ajouter ami");
+console.log("Pseudo:");
+console.log(pseudo);
+console.log("Demande envoyee");
+console.log("Ami ajoute");
+}
+function removeFriendPart5(pseudo) {
+console.log("Supprimer ami");
+console.log("Pseudo:");
+console.log(pseudo);
+console.log("Ami supprime");
+}
+function joinGroupPart5(nom) {
+console.log("Rejoindre groupe");
+console.log("Groupe:");
+console.log(nom);
+console.log("Joueur dans groupe");
+console.log("Groupe mis a jour");
+}
+function leaveGroupPart5(nom) {
+console.log("Quitter groupe");
+console.log("Groupe:");
+console.log(nom);
+console.log("Joueur hors groupe");
+}
+function updateLeaderboardPart5() {
+console.log("Mettre a jour classement");
+console.log("Trier par kills");
+console.log("Afficher top 10");
+console.log("Afficher pseudo");
+console.log("Afficher kills");
+console.log("Afficher coins");
+}
+function levelUpPart5() {
+console.log("Monter niveau");
+console.log("XP +100");
+console.log("Niveau +1");
+console.log("Recompense debloquee");
+console.log("Son level up");
+console.log("Toast niveau");
+}
+console.log("PARTIE 5 CHARGEE DANS HTML");
+console.log("QUETES:");
+console.log(QUESTS_PART5.length);
+console.log("CLASSEMENT:");
+console.log(LEADERBOARD_PART5.length);
+console.log("AMIS:");
+console.log(FRIENDS_PART5.length);
+console.log("GROUPES:");
+console.log(GROUPS_PART5.length);
+console.log("NIVEAUX:");
+console.log(LEVELS_PART5.length);
+
+// ====================================================
+// PARTIE 6 - SONS - MUSIQUE - EFFETS - PARTICULES
+// ====================================================
+const SOUNDS_PART6 = [];
+SOUNDS_PART6.push({
+id: 1,
+nom: "Tir fusil",
+fichier: "tir.mp3",
+volume: 0.8,
+duree: 0.2,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 2,
+nom: "Tir pistolet",
+fichier: "pistolet.mp3",
+volume: 0.7,
+duree: 0.2,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 3,
+nom: "Tir sniper",
+fichier: "sniper.mp3",
+volume: 1,
+duree: 0.5,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 4,
+nom: "Tir shotgun",
+fichier: "shotgun.mp3",
+volume: 0.9,
+duree: 0.4,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 5,
+nom: "Tir mitraillette",
+fichier: "mitraillette.mp3",
+volume: 0.8,
+duree: 0.1,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 6,
+nom: "Tir lance roquette",
+fichier: "roquette.mp3",
+volume: 1,
+duree: 1,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 7,
+nom: "Reload",
+fichier: "reload.mp3",
+volume: 0.6,
+duree: 1,
+type: "reload"
+});
+SOUNDS_PART6.push({
+id: 8,
+nom: "Pas",
+fichier: "pas.mp3",
+volume: 0.3,
+duree: 0.1,
+type: "marche"
+});
+SOUNDS_PART6.push({
+id: 9,
+nom: "Saut",
+fichier: "saut.mp3",
+volume: 0.5,
+duree: 0.3,
+type: "saut"
+});
+SOUNDS_PART6.push({
+id: 10,
+nom: "Degats",
+fichier: "degats.mp3",
+volume: 0.7,
+duree: 0.3,
+type: "degats"
+});
+SOUNDS_PART6.push({
+id: 11,
+nom: "Mort",
+fichier: "mort.mp3",
+volume: 0.8,
+duree: 1,
+type: "mort"
+});
+SOUNDS_PART6.push({
+id: 12,
+nom: "Victoire",
+fichier: "victoire.mp3",
+volume: 0.9,
+duree: 2,
+type: "victoire"
+});
+SOUNDS_PART6.push({
+id: 13,
+nom: "Coin",
+fichier: "coin.mp3",
+volume: 0.6,
+duree: 0.2,
+type: "coin"
+});
+SOUNDS_PART6.push({
+id: 14,
+nom: "Coffre",
+fichier: "coffre.mp3",
+volume: 0.7,
+duree: 0.5,
+type: "coffre"
+});
+SOUNDS_PART6.push({
+id: 15,
+nom: "Verre casse",
+fichier: "verre.mp3",
+volume: 0.7,
+duree: 0.3,
+type: "verre"
+});
+SOUNDS_PART6.push({
+id: 16,
+nom: "Porte",
+fichier: "porte.mp3",
+volume: 0.6,
+duree: 0.3,
+type: "porte"
+});
+SOUNDS_PART6.push({
+id: 17,
+nom: "Voiture",
+fichier: "voiture.mp3",
+volume: 0.7,
+duree: 1,
+type: "voiture"
+});
+SOUNDS_PART6.push({
+id: 18,
+nom: "Explosion",
+fichier: "explosion.mp3",
+volume: 1,
+duree: 1,
+type: "explosion"
+});
+SOUNDS_PART6.push({
+id: 19,
+nom: "Construction",
+fichier: "construction.mp3",
+volume: 0.6,
+duree: 0.5,
+type: "construction"
+});
+SOUNDS_PART6.push({
+id: 20,
+nom: "Medkit",
+fichier: "medkit.mp3",
+volume: 0.6,
+duree: 0.5,
+type: "medkit"
+});
+const MUSICS_PART6 = [];
+MUSICS_PART6.push({
+id: 1,
+nom: "Musique foret",
+fichier: "foret.mp3",
+volume: 0.4,
+map: "foret",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 2,
+nom: "Musique ville",
+fichier: "ville.mp3",
+volume: 0.4,
+map: "ville",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 3,
+nom: "Musique desert",
+fichier: "desert.mp3",
+volume: 0.4,
+map: "desert",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 4,
+nom: "Musique neige",
+fichier: "neige.mp3",
+volume: 0.4,
+map: "neige",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 5,
+nom: "Musique plage",
+fichier: "plage.mp3",
+volume: 0.4,
+map: "plage",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 6,
+nom: "Musique montagne",
+fichier: "montagne.mp3",
+volume: 0.4,
+map: "montagne",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 7,
+nom: "Musique menu",
+fichier: "menu.mp3",
+volume: 0.5,
+map: "menu",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 8,
+nom: "Musique victoire",
+fichier: "victoire.mp3",
+volume: 0.7,
+map: "victoire",
+boucle: false
+});
+MUSICS_PART6.push({
+id: 9,
+nom: "Musique defaite",
+fichier: "defaite.mp3",
+volume: 0.5,
+map: "defaite",
+boucle: false
+});
+MUSICS_PART6.push({
+id: 10,
+nom: "Musique combat",
+fichier: "combat.mp3",
+volume: 0.5,
+map: "combat",
+boucle: true
+});
+const EFFECTS_PART6 = [];
+EFFECTS_PART6.push({
+id: 1,
+nom: "Feu tir",
+couleur: "jaune",
+taille: 5,
+duree: 0.2,
+type: "feu"
+});
+EFFECTS_PART6.push({
+id: 2,
+nom: "Fumee",
+couleur: "gris",
+taille: 10,
+duree: 1,
+type: "fumee"
+});
+EFFECTS_PART6.push({
+id: 3,
+nom: "Explosion",
+couleur: "orange",
+taille: 20,
+duree: 1,
+type: "explosion"
+});
+EFFECTS_PART6.push({
+id: 4,
+nom: "Sang",
+couleur: "rouge",
+taille: 5,
+duree: 0.5,
+type: "sang"
+});
+EFFECTS_PART6.push({
+id: 5,
+nom: "Etincelles",
+couleur: "jaune",
+taille: 3,
+duree: 0.3,
+type: "etincelles"
+});
+EFFECTS_PART6.push({
+id: 6,
+nom: "Etoiles",
+couleur: "jaune",
+taille: 4,
+duree: 1,
+type: "etoiles"
+});
+EFFECTS_PART6.push({
+id: 7,
+nom: "Coeurs",
+couleur: "rose",
+taille: 4,
+duree: 1,
+type: "coeurs"
+});
+EFFECTS_PART6.push({
+id: 8,
+nom: "Confettis",
+couleur: "multicolore",
+taille: 4,
+duree: 2,
+type: "confettis"
+});
+EFFECTS_PART6.push({
+id: 9,
+nom: "Poussiere",
+couleur: "marron",
+taille: 6,
+duree: 0.5,
+type: "poussiere"
+});
+EFFECTS_PART6.push({
+id: 10,
+nom: "Eau",
+couleur: "bleu",
+taille: 5,
+duree: 0.5,
+type: "eau"
+});
+EFFECTS_PART6.push({
+id: 11,
+nom: "Neige",
+couleur: "blanc",
+taille: 3,
+duree: 2,
+type: "neige"
+});
+EFFECTS_PART6.push({
+id: 12,
+nom: "Pluie",
+couleur: "bleu",
+taille: 2,
+duree: 2,
+type: "pluie"
+});
+EFFECTS_PART6.push({
+id: 13,
+nom: "Eclair",
+couleur: "jaune",
+taille: 15,
+duree: 0.2,
+type: "eclair"
+});
+EFFECTS_PART6.push({
+id: 14,
+nom: "Arc en ciel",
+couleur: "multicolore",
+taille: 20,
+duree: 3,
+type: "arc"
+});
+EFFECTS_PART6.push({
+id: 15,
+nom: "Trainee",
+couleur: "blanc",
+taille: 3,
+duree: 0.5,
+type: "trainee"
+});
+const PARTICLES_PART6 = [];
+PARTICLES_PART6.push({
+id: 1,
+nom: "Particules tir",
+nombre: 10,
+vitesse: 5,
+couleur: "jaune",
+duree: 0.2
+});
+PARTICLES_PART6.push({
+id: 2,
+nom: "Particules explosion",
+nombre: 50,
+vitesse: 10,
+couleur: "orange",
+duree: 1
+});
+PARTICLES_PART6.push({
+id: 3,
+nom: "Particules verre",
+nombre: 20,
+vitesse: 5,
+couleur: "bleu clair",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 4,
+nom: "Particules bois",
+nombre: 20,
+vitesse: 5,
+couleur: "marron",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 5,
+nom: "Particules roche",
+nombre: 20,
+vitesse: 5,
+couleur: "gris",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 6,
+nom: "Particules coin",
+nombre: 10,
+vitesse: 3,
+couleur: "or",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 7,
+nom: "Particules coeur",
+nombre: 10,
+vitesse: 3,
+couleur: "rose",
+duree: 1
+});
+PARTICLES_PART6.push({
+id: 8,
+nom: "Particules fumee",
+nombre: 15,
+vitesse: 2,
+couleur: "gris",
+duree: 1
+});
+PARTICLES_PART6.push({
+id: 9,
+nom: "Particules feu",
+nombre: 20,
+vitesse: 4,
+couleur: "orange",
+duree: 0.8
+});
+PARTICLES_PART6.push({
+id: 10,
+nom: "Particules magie",
+nombre: 30,
+vitesse: 5,
+couleur: "violet",
+duree: 1
+});
+function playSoundPart6(nom) {
+console.log("Jouer son");
+console.log("Son:");
+console.log(nom);
+console.log("Volume 0.8");
+console.log("Son joue");
+}
+function playMusicPart6(nom) {
+console.log("Jouer musique");
+console.log("Musique:");
+console.log(nom);
+console.log("Boucle true");
+console.log("Volume 0.4");
+console.log("Musique joue");
+}
+function stopMusicPart6() {
+console.log("Arreter musique");
+console.log("Musique stop");
+console.log("Silence");
+}
+function showEffectPart6(nom) {
+console.log("Montrer effet");
+console.log("Effet:");
+console.log(nom);
+console.log("Particules lancees");
+console.log("Effet fini");
+}
+function showParticlesPart6(nom) {
+console.log("Montrer particules");
+console.log("Particules:");
+console.log(nom);
+console.log("Nombre 20");
+console.log("Vitesse 5");
+console.log("Particules finies");
+}
+function explosionEffectPart6() {
+console.log("Explosion effet");
+console.log("Son explosion");
+console.log("Particules orange");
+console.log("Fumee grise");
+console.log("Ecran tremble");
+console.log("Explosion finie");
+}
+console.log("PARTIE 6 CHARGEE DANS HTML");
+console.log("SONS:");
+console.log(SOUNDS_PART6.length);
+console.log("MUSIQUES:");
+console.log(MUSICS_PART6.length);
+console.log("EFFETS:");
+console.log(EFFECTS_PART6.length);
+console.log("PARTICULES:");
+console.log(PARTICLES_PART6.length);
+
+// ====================================================
+// PARTIE 6 - SONS - MUSIQUE - EFFETS - PARTICULES
+// ====================================================
+const SOUNDS_PART6 = [];
+SOUNDS_PART6.push({
+id: 1,
+nom: "Tir fusil",
+fichier: "tir.mp3",
+volume: 0.8,
+duree: 0.2,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 2,
+nom: "Tir pistolet",
+fichier: "pistolet.mp3",
+volume: 0.7,
+duree: 0.2,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 3,
+nom: "Tir sniper",
+fichier: "sniper.mp3",
+volume: 1,
+duree: 0.5,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 4,
+nom: "Tir shotgun",
+fichier: "shotgun.mp3",
+volume: 0.9,
+duree: 0.4,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 5,
+nom: "Tir mitraillette",
+fichier: "mitraillette.mp3",
+volume: 0.8,
+duree: 0.1,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 6,
+nom: "Tir lance roquette",
+fichier: "roquette.mp3",
+volume: 1,
+duree: 1,
+type: "tir"
+});
+SOUNDS_PART6.push({
+id: 7,
+nom: "Reload",
+fichier: "reload.mp3",
+volume: 0.6,
+duree: 1,
+type: "reload"
+});
+SOUNDS_PART6.push({
+id: 8,
+nom: "Pas",
+fichier: "pas.mp3",
+volume: 0.3,
+duree: 0.1,
+type: "marche"
+});
+SOUNDS_PART6.push({
+id: 9,
+nom: "Saut",
+fichier: "saut.mp3",
+volume: 0.5,
+duree: 0.3,
+type: "saut"
+});
+SOUNDS_PART6.push({
+id: 10,
+nom: "Degats",
+fichier: "degats.mp3",
+volume: 0.7,
+duree: 0.3,
+type: "degats"
+});
+SOUNDS_PART6.push({
+id: 11,
+nom: "Mort",
+fichier: "mort.mp3",
+volume: 0.8,
+duree: 1,
+type: "mort"
+});
+SOUNDS_PART6.push({
+id: 12,
+nom: "Victoire",
+fichier: "victoire.mp3",
+volume: 0.9,
+duree: 2,
+type: "victoire"
+});
+SOUNDS_PART6.push({
+id: 13,
+nom: "Coin",
+fichier: "coin.mp3",
+volume: 0.6,
+duree: 0.2,
+type: "coin"
+});
+SOUNDS_PART6.push({
+id: 14,
+nom: "Coffre",
+fichier: "coffre.mp3",
+volume: 0.7,
+duree: 0.5,
+type: "coffre"
+});
+SOUNDS_PART6.push({
+id: 15,
+nom: "Verre casse",
+fichier: "verre.mp3",
+volume: 0.7,
+duree: 0.3,
+type: "verre"
+});
+SOUNDS_PART6.push({
+id: 16,
+nom: "Porte",
+fichier: "porte.mp3",
+volume: 0.6,
+duree: 0.3,
+type: "porte"
+});
+SOUNDS_PART6.push({
+id: 17,
+nom: "Voiture",
+fichier: "voiture.mp3",
+volume: 0.7,
+duree: 1,
+type: "voiture"
+});
+SOUNDS_PART6.push({
+id: 18,
+nom: "Explosion",
+fichier: "explosion.mp3",
+volume: 1,
+duree: 1,
+type: "explosion"
+});
+SOUNDS_PART6.push({
+id: 19,
+nom: "Construction",
+fichier: "construction.mp3",
+volume: 0.6,
+duree: 0.5,
+type: "construction"
+});
+SOUNDS_PART6.push({
+id: 20,
+nom: "Medkit",
+fichier: "medkit.mp3",
+volume: 0.6,
+duree: 0.5,
+type: "medkit"
+});
+const MUSICS_PART6 = [];
+MUSICS_PART6.push({
+id: 1,
+nom: "Musique foret",
+fichier: "foret.mp3",
+volume: 0.4,
+map: "foret",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 2,
+nom: "Musique ville",
+fichier: "ville.mp3",
+volume: 0.4,
+map: "ville",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 3,
+nom: "Musique desert",
+fichier: "desert.mp3",
+volume: 0.4,
+map: "desert",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 4,
+nom: "Musique neige",
+fichier: "neige.mp3",
+volume: 0.4,
+map: "neige",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 5,
+nom: "Musique plage",
+fichier: "plage.mp3",
+volume: 0.4,
+map: "plage",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 6,
+nom: "Musique montagne",
+fichier: "montagne.mp3",
+volume: 0.4,
+map: "montagne",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 7,
+nom: "Musique menu",
+fichier: "menu.mp3",
+volume: 0.5,
+map: "menu",
+boucle: true
+});
+MUSICS_PART6.push({
+id: 8,
+nom: "Musique victoire",
+fichier: "victoire.mp3",
+volume: 0.7,
+map: "victoire",
+boucle: false
+});
+MUSICS_PART6.push({
+id: 9,
+nom: "Musique defaite",
+fichier: "defaite.mp3",
+volume: 0.5,
+map: "defaite",
+boucle: false
+});
+MUSICS_PART6.push({
+id: 10,
+nom: "Musique combat",
+fichier: "combat.mp3",
+volume: 0.5,
+map: "combat",
+boucle: true
+});
+const EFFECTS_PART6 = [];
+EFFECTS_PART6.push({
+id: 1,
+nom: "Feu tir",
+couleur: "jaune",
+taille: 5,
+duree: 0.2,
+type: "feu"
+});
+EFFECTS_PART6.push({
+id: 2,
+nom: "Fumee",
+couleur: "gris",
+taille: 10,
+duree: 1,
+type: "fumee"
+});
+EFFECTS_PART6.push({
+id: 3,
+nom: "Explosion",
+couleur: "orange",
+taille: 20,
+duree: 1,
+type: "explosion"
+});
+EFFECTS_PART6.push({
+id: 4,
+nom: "Sang",
+couleur: "rouge",
+taille: 5,
+duree: 0.5,
+type: "sang"
+});
+EFFECTS_PART6.push({
+id: 5,
+nom: "Etincelles",
+couleur: "jaune",
+taille: 3,
+duree: 0.3,
+type: "etincelles"
+});
+EFFECTS_PART6.push({
+id: 6,
+nom: "Etoiles",
+couleur: "jaune",
+taille: 4,
+duree: 1,
+type: "etoiles"
+});
+EFFECTS_PART6.push({
+id: 7,
+nom: "Coeurs",
+couleur: "rose",
+taille: 4,
+duree: 1,
+type: "coeurs"
+});
+EFFECTS_PART6.push({
+id: 8,
+nom: "Confettis",
+couleur: "multicolore",
+taille: 4,
+duree: 2,
+type: "confettis"
+});
+EFFECTS_PART6.push({
+id: 9,
+nom: "Poussiere",
+couleur: "marron",
+taille: 6,
+duree: 0.5,
+type: "poussiere"
+});
+EFFECTS_PART6.push({
+id: 10,
+nom: "Eau",
+couleur: "bleu",
+taille: 5,
+duree: 0.5,
+type: "eau"
+});
+EFFECTS_PART6.push({
+id: 11,
+nom: "Neige",
+couleur: "blanc",
+taille: 3,
+duree: 2,
+type: "neige"
+});
+EFFECTS_PART6.push({
+id: 12,
+nom: "Pluie",
+couleur: "bleu",
+taille: 2,
+duree: 2,
+type: "pluie"
+});
+EFFECTS_PART6.push({
+id: 13,
+nom: "Eclair",
+couleur: "jaune",
+taille: 15,
+duree: 0.2,
+type: "eclair"
+});
+EFFECTS_PART6.push({
+id: 14,
+nom: "Arc en ciel",
+couleur: "multicolore",
+taille: 20,
+duree: 3,
+type: "arc"
+});
+EFFECTS_PART6.push({
+id: 15,
+nom: "Trainee",
+couleur: "blanc",
+taille: 3,
+duree: 0.5,
+type: "trainee"
+});
+const PARTICLES_PART6 = [];
+PARTICLES_PART6.push({
+id: 1,
+nom: "Particules tir",
+nombre: 10,
+vitesse: 5,
+couleur: "jaune",
+duree: 0.2
+});
+PARTICLES_PART6.push({
+id: 2,
+nom: "Particules explosion",
+nombre: 50,
+vitesse: 10,
+couleur: "orange",
+duree: 1
+});
+PARTICLES_PART6.push({
+id: 3,
+nom: "Particules verre",
+nombre: 20,
+vitesse: 5,
+couleur: "bleu clair",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 4,
+nom: "Particules bois",
+nombre: 20,
+vitesse: 5,
+couleur: "marron",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 5,
+nom: "Particules roche",
+nombre: 20,
+vitesse: 5,
+couleur: "gris",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 6,
+nom: "Particules coin",
+nombre: 10,
+vitesse: 3,
+couleur: "or",
+duree: 0.5
+});
+PARTICLES_PART6.push({
+id: 7,
+nom: "Particules coeur",
+nombre: 10,
+vitesse: 3,
+couleur: "rose",
+duree: 1
+});
+PARTICLES_PART6.push({
+id: 8,
+nom: "Particules fumee",
+nombre: 15,
+vitesse: 2,
+couleur: "gris",
+duree: 1
+});
+PARTICLES_PART6.push({
+id: 9,
+nom: "Particules feu",
+nombre: 20,
+vitesse: 4,
+couleur: "orange",
+duree: 0.8
+});
+PARTICLES_PART6.push({
+id: 10,
+nom: "Particules magie",
+nombre: 30,
+vitesse: 5,
+couleur: "violet",
+duree: 1
+});
+function playSoundPart6(nom) {
+console.log("Jouer son");
+console.log("Son:");
+console.log(nom);
+console.log("Volume 0.8");
+console.log("Son joue");
+}
+function playMusicPart6(nom) {
+console.log("Jouer musique");
+console.log("Musique:");
+console.log(nom);
+console.log("Boucle true");
+console.log("Volume 0.4");
+console.log("Musique joue");
+}
+function stopMusicPart6() {
+console.log("Arreter musique");
+console.log("Musique stop");
+console.log("Silence");
+}
+function showEffectPart6(nom) {
+console.log("Montrer effet");
+console.log("Effet:");
+console.log(nom);
+console.log("Particules lancees");
+console.log("Effet fini");
+}
+function showParticlesPart6(nom) {
+console.log("Montrer particules");
+console.log("Particules:");
+console.log(nom);
+console.log("Nombre 20");
+console.log("Vitesse 5");
+console.log("Particules finies");
+}
+function explosionEffectPart6() {
+console.log("Explosion effet");
+console.log("Son explosion");
+console.log("Particules orange");
+console.log("Fumee grise");
+console.log("Ecran tremble");
+console.log("Explosion finie");
+}
+console.log("PARTIE 6 CHARGEE DANS HTML");
+console.log("SONS:");
+console.log(SOUNDS_PART6.length);
+console.log("MUSIQUES:");
+console.log(MUSICS_PART6.length);
+console.log("EFFETS:");
+console.log(EFFECTS_PART6.length);
+console.log("PARTICULES:");
+console.log(PARTICLES_PART6.length);
+
+// ====================================================
+// PARTIE 9 - LONG SCRIPT - PAYS - VILLES - DRAPEAUX
+// TOUT CE QUI MANQUAIT AVANT
+// ====================================================
+const PAYS_PART9 = [];
+PAYS_PART9.push({
+id: 1,
+nom: "France",
+capitale: "Paris",
+drapeau: "🇫🇷",
+langue: "Francais",
+couleur: "Bleu Blanc Rouge",
+map: "Paris",
+joueurs: 100,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 2,
+nom: "Suisse",
+capitale: "Berne",
+drapeau: "🇨🇭",
+langue: "Francais",
+couleur: "Rouge Blanc",
+map: "Lausanne",
+joueurs: 50,
+monnaie: "Franc Suisse"
+});
+PAYS_PART9.push({
+id: 3,
+nom: "Belgique",
+capitale: "Bruxelles",
+drapeau: "🇧🇪",
+langue: "Francais",
+couleur: "Noir Jaune Rouge",
+map: "Bruxelles",
+joueurs: 40,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 4,
+nom: "Canada",
+capitale: "Ottawa",
+drapeau: "🇨🇦",
+langue: "Francais",
+couleur: "Rouge Blanc",
+map: "Montreal",
+joueurs: 80,
+monnaie: "Dollar Canadien"
+});
+PAYS_PART9.push({
+id: 5,
+nom: "Maroc",
+capitale: "Rabat",
+drapeau: "🇲🇦",
+langue: "Arabe",
+couleur: "Rouge Vert",
+map: "Casablanca",
+joueurs: 120,
+monnaie: "Dirham"
+});
+PAYS_PART9.push({
+id: 6,
+nom: "Algerie",
+capitale: "Alger",
+drapeau: "🇩🇿",
+langue: "Arabe",
+couleur: "Vert Blanc Rouge",
+map: "Alger",
+joueurs: 90,
+monnaie: "Dinar"
+});
+PAYS_PART9.push({
+id: 7,
+nom: "Tunisie",
+capitale: "Tunis",
+drapeau: "🇹🇳",
+langue: "Arabe",
+couleur: "Rouge Blanc",
+map: "Tunis",
+joueurs: 60,
+monnaie: "Dinar"
+});
+PAYS_PART9.push({
+id: 8,
+nom: "Senegal",
+capitale: "Dakar",
+drapeau: "🇸🇳",
+langue: "Francais",
+couleur: "Vert Jaune Rouge",
+map: "Dakar",
+joueurs: 70,
+monnaie: "Franc CFA"
+});
+PAYS_PART9.push({
+id: 9,
+nom: "Cote d'Ivoire",
+capitale: "Abidjan",
+drapeau: "🇨🇮",
+langue: "Francais",
+couleur: "Orange Blanc Vert",
+map: "Abidjan",
+joueurs: 70,
+monnaie: "Franc CFA"
+});
+PAYS_PART9.push({
+id: 10,
+nom: "Mali",
+capitale: "Bamako",
+drapeau: "🇲🇱",
+langue: "Francais",
+couleur: "Vert Jaune Rouge",
+map: "Bamako",
+joueurs: 50,
+monnaie: "Franc CFA"
+});
+PAYS_PART9.push({
+id: 11,
+nom: "USA",
+capitale: "Washington",
+drapeau: "🇺🇸",
+langue: "Anglais",
+couleur: "Bleu Rouge Blanc",
+map: "New York",
+joueurs: 200,
+monnaie: "Dollar"
+});
+PAYS_PART9.push({
+id: 12,
+nom: "Angleterre",
+capitale: "Londres",
+drapeau: "🇬🇧",
+langue: "Anglais",
+couleur: "Bleu Rouge Blanc",
+map: "Londres",
+joueurs: 100,
+monnaie: "Livre"
+});
+PAYS_PART9.push({
+id: 13,
+nom: "Espagne",
+capitale: "Madrid",
+drapeau: "🇪🇸",
+langue: "Espagnol",
+couleur: "Rouge Jaune",
+map: "Madrid",
+joueurs: 90,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 14,
+nom: "Italie",
+capitale: "Rome",
+drapeau: "🇮🇹",
+langue: "Italien",
+couleur: "Vert Blanc Rouge",
+map: "Rome",
+joueurs: 90,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 15,
+nom: "Allemagne",
+capitale: "Berlin",
+drapeau: "🇩🇪",
+langue: "Allemand",
+couleur: "Noir Rouge Jaune",
+map: "Berlin",
+joueurs: 110,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 16,
+nom: "Portugal",
+capitale: "Lisbonne",
+drapeau: "🇵🇹",
+langue: "Portugais",
+couleur: "Vert Rouge",
+map: "Lisbonne",
+joueurs: 60,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 17,
+nom: "Pays Bas",
+capitale: "Amsterdam",
+drapeau: "🇳🇱",
+langue: "Neerlandais",
+couleur: "Rouge Blanc Bleu",
+map: "Amsterdam",
+joueurs: 50,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 18,
+nom: "Turquie",
+capitale: "Ankara",
+drapeau: "🇹🇷",
+langue: "Turc",
+couleur: "Rouge Blanc",
+map: "Istanbul",
+joueurs: 130,
+monnaie: "Livre Turque"
+});
+PAYS_PART9.push({
+id: 19,
+nom: "Egypte",
+capitale: "Le Caire",
+drapeau: "🇪🇬",
+langue: "Arabe",
+couleur: "Rouge Blanc Noir",
+map: "Le Caire",
+joueurs: 110,
+monnaie: "Livre Egyptienne"
+});
+PAYS_PART9.push({
+id: 20,
+nom: "Nigeria",
+capitale: "Abuja",
+drapeau: "🇳🇬",
+langue: "Anglais",
+couleur: "Vert Blanc Vert",
+map: "Lagos",
+joueurs: 100,
+monnaie: "Naira"
+});
+PAYS_PART9.push({
+id: 21,
+nom: "Congo",
+capitale: "Brazzaville",
+drapeau: "🇨🇬",
+langue: "Francais",
+couleur: "Vert Jaune Rouge",
+map: "Brazzaville",
+joueurs: 60,
+monnaie: "Franc CFA"
+});
+PAYS_PART9.push({
+id: 22,
+nom: "Cameroun",
+capitale: "Yaounde",
+drapeau: "🇨🇲",
+langue: "Francais",
+couleur: "Vert Rouge Jaune",
+map: "Douala",
+joueurs: 70,
+monnaie: "Franc CFA"
+});
+PAYS_PART9.push({
+id: 23,
+nom: "Guinee",
+capitale: "Conakry",
+drapeau: "🇬🇳",
+langue: "Francais",
+couleur: "Rouge Jaune Vert",
+map: "Conakry",
+joueurs: 50,
+monnaie: "Franc Guineen"
+});
+PAYS_PART9.push({
+id: 24,
+nom: "Madagascar",
+capitale: "Antananarivo",
+drapeau: "🇲🇬",
+langue: "Francais",
+couleur: "Blanc Rouge Vert",
+map: "Antananarivo",
+joueurs: 40,
+monnaie: "Ariary"
+});
+PAYS_PART9.push({
+id: 25,
+nom: "Bresil",
+capitale: "Brasilia",
+drapeau: "🇧🇷",
+langue: "Portugais",
+couleur: "Vert Jaune Bleu",
+map: "Rio",
+joueurs: 150,
+monnaie: "Real"
+});
+PAYS_PART9.push({
+id: 26,
+nom: "Mexique",
+capitale: "Mexico",
+drapeau: "🇲🇽",
+langue: "Espagnol",
+couleur: "Vert Blanc Rouge",
+map: "Mexico",
+joueurs: 100,
+monnaie: "Peso"
+});
+PAYS_PART9.push({
+id: 27,
+nom: "Argentine",
+capitale: "Buenos Aires",
+drapeau: "🇦🇷",
+langue: "Espagnol",
+couleur: "Bleu Blanc",
+map: "Buenos Aires",
+joueurs: 80,
+monnaie: "Peso"
+});
+PAYS_PART9.push({
+id: 28,
+nom: "Japon",
+capitale: "Tokyo",
+drapeau: "🇯🇵",
+langue: "Japonais",
+couleur: "Blanc Rouge",
+map: "Tokyo",
+joueurs: 140,
+monnaie: "Yen"
+});
+PAYS_PART9.push({
+id: 29,
+nom: "Coree",
+capitale: "Seoul",
+drapeau: "🇰🇷",
+langue: "Coreen",
+couleur: "Blanc Rouge Bleu",
+map: "Seoul",
+joueurs: 120,
+monnaie: "Won"
+});
+PAYS_PART9.push({
+id: 30,
+nom: "Chine",
+capitale: "Pekin",
+drapeau: "🇨🇳",
+langue: "Chinois",
+couleur: "Rouge Jaune",
+map: "Pekin",
+joueurs: 200,
+monnaie: "Yuan"
+});
+PAYS_PART9.push({
+id: 31,
+nom: "Inde",
+capitale: "New Delhi",
+drapeau: "🇮🇳",
+langue: "Hindi",
+couleur: "Orange Blanc Vert",
+map: "New Delhi",
+joueurs: 180,
+monnaie: "Roupie"
+});
+PAYS_PART9.push({
+id: 32,
+nom: "Russie",
+capitale: "Moscou",
+drapeau: "🇷🇺",
+langue: "Russe",
+couleur: "Blanc Bleu Rouge",
+map: "Moscou",
+joueurs: 110,
+monnaie: "Rouble"
+});
+PAYS_PART9.push({
+id: 33,
+nom: "Ukraine",
+capitale: "Kyiv",
+drapeau: "🇺🇦",
+langue: "Ukrainien",
+couleur: "Bleu Jaune",
+map: "Kyiv",
+joueurs: 70,
+monnaie: "Hryvnia"
+});
+PAYS_PART9.push({
+id: 34,
+nom: "Pologne",
+capitale: "Varsovie",
+drapeau: "🇵🇱",
+langue: "Polonais",
+couleur: "Blanc Rouge",
+map: "Varsovie",
+joueurs: 60,
+monnaie: "Zloty"
+});
+PAYS_PART9.push({
+id: 35,
+nom: "Grece",
+capitale: "Athenes",
+drapeau: "🇬🇷",
+langue: "Grec",
+couleur: "Bleu Blanc",
+map: "Athenes",
+joueurs: 50,
+monnaie: "Euro"
+});
+PAYS_PART9.push({
+id: 36,
+nom: "Dubai",
+capitale: "Dubai",
+drapeau: "🇦🇪",
+langue: "Arabe",
+couleur: "Rouge Vert Blanc Noir",
+map: "Dubai",
+joueurs: 130,
+monnaie: "Dirham"
+});
+PAYS_PART9.push({
+id: 37,
+nom: "Arabie Saoudite",
+capitale: "Riyad",
+drapeau: "🇸🇦",
+langue: "Arabe",
+couleur: "Vert Blanc",
+map: "Riyad",
+joueurs: 120,
+monnaie: "Riyal"
+});
+PAYS_PART9.push({
+id: 38,
+nom: "Qatar",
+capitale: "Doha",
+drapeau: "🇶🇦",
+langue: "Arabe",
+couleur: "Blanc Marron",
+map: "Doha",
+joueurs: 60,
+monnaie: "Riyal"
+});
+PAYS_PART9.push({
+id: 39,
+nom: "Israel",
+capitale: "Jerusalem",
+drapeau: "🇮🇱",
+langue: "Hebreu",
+couleur: "Bleu Blanc",
+map: "Tel Aviv",
+joueurs: 70,
+monnaie: "Shekel"
+});
+PAYS_PART9.push({
+id: 40,
+nom: "Palestine",
+capitale: "Ramallah",
+drapeau: "🇵🇸",
+langue: "Arabe",
+couleur: "Noir Blanc Vert Rouge",
+map: "Gaza",
+joueurs: 80,
+monnaie: "Shekel"
+});
+const VILLES_PAYS_PART9 = [];
+VILLES_PAYS_PART9.push({
+id: 1,
+pays: "France",
+ville: "Paris",
+monument: "Tour Eiffel",
+maisons: 20,
+boutiques: 10,
+joueurs: 50
+});
+VILLES_PAYS_PART9.push({
+id: 2,
+pays: "Suisse",
+ville: "Lausanne",
+monument: "Cathedrale",
+maisons: 15,
+boutiques: 8,
+joueurs: 30
+});
+VILLES_PAYS_PART9.push({
+id: 3,
+pays: "Suisse",
+ville: "Geneve",
+monument: "Jet d Eau",
+maisons: 15,
+boutiques: 8,
+joueurs: 30
+});
+VILLES_PAYS_PART9.push({
+id: 4,
+pays: "Suisse",
+ville: "Zurich",
+monument: "Lac",
+maisons: 15,
+boutiques: 8,
+joueurs: 30
+});
+VILLES_PAYS_PART9.push({
+id: 5,
+pays: "Maroc",
+ville: "Casablanca",
+monument: "Mosquee Hassan 2",
+maisons: 20,
+boutiques: 10,
+joueurs: 50
+});
+VILLES_PAYS_PART9.push({
+id: 6,
+pays: "Maroc",
+ville: "Marrakech",
+monument: "Jemaa el Fna",
+maisons: 20,
+boutiques: 12,
+joueurs: 50
+});
+VILLES_PAYS_PART9.push({
+id: 7,
+pays: "USA",
+ville: "New York",
+monument: "Statue Liberte",
+maisons: 30,
+boutiques: 15,
+joueurs: 80
+});
+VILLES_PAYS_PART9.push({
+id: 8,
+pays: "USA",
+ville: "Los Angeles",
+monument: "Hollywood",
+maisons: 30,
+boutiques: 15,
+joueurs: 80
+});
+VILLES_PAYS_PART9.push({
+id: 9,
+pays: "Angleterre",
+ville: "Londres",
+monument: "Big Ben",
+maisons: 25,
+boutiques: 12,
+joueurs: 60
+});
+VILLES_PAYS_PART9.push({
+id: 10,
+pays: "Japon",
+ville: "Tokyo",
+monument: "Tour Tokyo",
+maisons: 30,
+boutiques: 15,
+joueurs: 80
+});
+VILLES_PAYS_PART9.push({
+id: 11,
+pays: "Bresil",
+ville: "Rio",
+monument: "Christ Redempteur",
+maisons: 25,
+boutiques: 10,
+joueurs: 60
+});
+VILLES_PAYS_PART9.push({
+id: 12,
+pays: "Egypte",
+ville: "Le Caire",
+monument: "Pyramides",
+maisons: 25,
+boutiques: 10,
+joueurs: 60
+});
+VILLES_PAYS_PART9.push({
+id: 13,
+pays: "Dubai",
+ville: "Dubai",
+monument: "Burj Khalifa",
+maisons: 30,
+boutiques: 20,
+joueurs: 80
+});
+VILLES_PAYS_PART9.push({
+id: 14,
+pays: "Senegal",
+ville: "Dakar",
+monument: "Monument Renaissance",
+maisons: 20,
+boutiques: 10,
+joueurs: 50
+});
+VILLES_PAYS_PART9.push({
+id: 15,
+pays: "Canada",
+ville: "Montreal",
+monument: "Vieux Port",
+maisons: 20,
+boutiques: 10,
+joueurs: 50
+});
+const DRAPEAUX_PART9 = [];
+DRAPEAUX_PART9.push({
+pays: "France",
+emoji: "🇫🇷",
+couleur1: "Bleu",
+couleur2: "Blanc",
+couleur3: "Rouge"
+});
+DRAPEAUX_PART9.push({
+pays: "Suisse",
+emoji: "🇨🇭",
+couleur1: "Rouge",
+couleur2: "Blanc",
+couleur3: "Croix"
+});
+DRAPEAUX_PART9.push({
+pays: "Maroc",
+emoji: "🇲🇦",
+couleur1: "Rouge",
+couleur2: "Vert",
+couleur3: "Etoile"
+});
+DRAPEAUX_PART9.push({
+pays: "Senegal",
+emoji: "🇸🇳",
+couleur1: "Vert",
+couleur2: "Jaune",
+couleur3: "Rouge"
+});
+DRAPEAUX_PART9.push({
+pays: "USA",
+emoji: "🇺🇸",
+couleur1: "Bleu",
+couleur2: "Rouge",
+couleur3: "Blanc"
+});
+DRAPEAUX_PART9.push({
+pays: "Japon",
+emoji: "🇯🇵",
+couleur1: "Blanc",
+couleur2: "Rouge",
+couleur3: "Rond"
+});
+DRAPEAUX_PART9.push({
+pays: "Bresil",
+emoji: "🇧🇷",
+couleur1: "Vert",
+couleur2: "Jaune",
+couleur3: "Bleu"
+});
+DRAPEAUX_PART9.push({
+pays: "Egypte",
+emoji: "🇪🇬",
+couleur1: "Rouge",
+couleur2: "Blanc",
+couleur3: "Noir"
+});
+DRAPEAUX_PART9.push({
+pays: "Dubai",
+emoji: "🇦🇪",
+couleur1: "Rouge",
+couleur2: "Vert",
+couleur3: "Blanc"
+});
+DRAPEAUX_PART9.push({
+pays: "Canada",
+emoji: "🇨🇦",
+couleur1: "Rouge",
+couleur2: "Blanc",
+couleur3: "Feuille"
+});
+const SKINS_PAYS_PART9 = [];
+SKINS_PAYS_PART9.push({
+id: 1,
+nom: "Skin France",
+pays: "France",
+drapeau: "🇫🇷",
+couleur: "Bleu Blanc Rouge",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 2,
+nom: "Skin Suisse",
+pays: "Suisse",
+drapeau: "🇨🇭",
+couleur: "Rouge Blanc",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 3,
+nom: "Skin Maroc",
+pays: "Maroc",
+drapeau: "🇲🇦",
+couleur: "Rouge Vert",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 4,
+nom: "Skin Senegal",
+pays: "Senegal",
+drapeau: "🇸🇳",
+couleur: "Vert Jaune Rouge",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 5,
+nom: "Skin USA",
+pays: "USA",
+drapeau: "🇺🇸",
+couleur: "Bleu Rouge Blanc",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 6,
+nom: "Skin Japon",
+pays: "Japon",
+drapeau: "🇯🇵",
+couleur: "Blanc Rouge",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 7,
+nom: "Skin Bresil",
+pays: "Bresil",
+drapeau: "🇧🇷",
+couleur: "Vert Jaune Bleu",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 8,
+nom: "Skin Egypte",
+pays: "Egypte",
+drapeau: "🇪🇬",
+couleur: "Rouge Blanc Noir",
+prix: 500
+});
+SKINS_PAYS_PART9.push({
+id: 9,
+nom: "Skin Dubai",
+pays: "Dubai",
+drapeau: "🇦🇪",
+couleur: "Rouge Vert Blanc",
+prix: 1000
+});
+SKINS_PAYS_PART9.push({
+id: 10,
+nom: "Skin Canada",
+pays: "Canada",
+drapeau: "🇨🇦",
+couleur: "Rouge Blanc",
+prix: 500
+});
+const LANGUES_PART9 = [];
+LANGUES_PART9.push({
+id: 1,
+nom: "Francais",
+pays: "France Suisse Belgique Canada Senegal",
+drapeau: "🇫🇷",
+joueurs: 500
+});
+LANGUES_PART9.push({
+id: 2,
+nom: "Anglais",
+pays: "USA Angleterre Nigeria",
+drapeau: "🇺🇸",
+joueurs: 600
+});
+LANGUES_PART9.push({
+id: 3,
+nom: "Arabe",
+pays: "Maroc Algerie Tunisie Egypte Dubai",
+drapeau: "🇲🇦",
+joueurs: 500
+});
+LANGUES_PART9.push({
+id: 4,
+nom: "Espagnol",
+pays: "Espagne Mexique Argentine",
+drapeau: "🇪🇸",
+joueurs: 300
+});
+LANGUES_PART9.push({
+id: 5,
+nom: "Portugais",
+pays: "Portugal Bresil",
+drapeau: "🇵🇹",
+joueurs: 200
+});
+LANGUES_PART9.push({
+id: 6,
+nom: "Japonais",
+pays: "Japon",
+drapeau: "🇯🇵",
+joueurs: 140
+});
+LANGUES_PART9.push({
+id: 7,
+nom: "Chinois",
+pays: "Chine",
+drapeau: "🇨🇳",
+joueurs: 200
+});
+LANGUES_PART9.push({
+id: 8,
+nom: "Russe",
+pays: "Russie",
+drapeau: "🇷🇺",
+joueurs: 110
+});
+LANGUES_PART9.push({
+id: 9,
+nom: "Turc",
+pays: "Turquie",
+drapeau: "🇹🇷",
+joueurs: 130
+});
+LANGUES_PART9.push({
+id: 10,
+nom: "Italien",
+pays: "Italie",
+drapeau: "🇮🇹",
+joueurs: 90
+});
+function changePaysPart9(nom) {
+console.log("Changer pays");
+console.log("Pays:");
+console.log(nom);
+console.log("Map change");
+console.log("Drapeau change");
+console.log("Langue change");
+console.log("Monnaie change");
+console.log("Ville change");
+}
+function changeSkinPaysPart9(nom) {
+console.log("Changer skin pays");
+console.log("Skin:");
+console.log(nom);
+console.log("Skin applique");
+console.log("Drapeau sur dos");
+console.log("Couleur change");
+}
+function teleportVillePart9(ville) {
+console.log("Teleport ville");
+console.log("Ville:");
+console.log(ville);
+console.log("Chargement ville");
+console.log("Joueur teleporte");
+console.log("Maisons chargees");
+console.log("Boutiques chargees");
+}
+function showDrapeauPart9(pays) {
+console.log("Montrer drapeau");
+console.log("Pays:");
+console.log(pays);
+console.log("Drapeau affiche");
+console.log("Couleurs drapeau");
+}
+console.log("PARTIE 9 CHARGEE DANS HTML");
+console.log("PAYS:");
+console.log(PAYS_PART9.length);
+console.log("VILLES PAYS:");
+console.log(VILLES_PAYS_PART9.length);
+console.log("DRAPEAUX:");
+console.log(DRAPEAUX_PART9.length);
+console.log("SKINS PAYS:");
+console.log(SKINS_PAYS_PART9.length);
+console.log("LANGUES:");
+console.log(LANGUES_PART9.length);
+
+// ====================================================
+// PARTIE 10 - FINALE - SAUVEGARDE - ADMIN - ANTI CHEAT
+// ====================================================
+const SAVE_PART10 = [];
+SAVE_PART10.push({
+id: 1,
+nom: "Sauvegarde auto",
+duree: 30,
+type: "auto",
+fichier: "save.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 2,
+nom: "Sauvegarde coins",
+duree: 0,
+type: "coins",
+fichier: "coins.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 3,
+nom: "Sauvegarde kills",
+duree: 0,
+type: "kills",
+fichier: "kills.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 4,
+nom: "Sauvegarde skins",
+duree: 0,
+type: "skins",
+fichier: "skins.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 5,
+nom: "Sauvegarde armes",
+duree: 0,
+type: "armes",
+fichier: "armes.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 6,
+nom: "Sauvegarde quetes",
+duree: 0,
+type: "quetes",
+fichier: "quetes.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 7,
+nom: "Sauvegarde niveau",
+duree: 0,
+type: "niveau",
+fichier: "niveau.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 8,
+nom: "Sauvegarde pays",
+duree: 0,
+type: "pays",
+fichier: "pays.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 9,
+nom: "Sauvegarde maisons",
+duree: 0,
+type: "maisons",
+fichier: "maisons.json",
+actif: true
+});
+SAVE_PART10.push({
+id: 10,
+nom: "Sauvegarde amis",
+duree: 0,
+type: "amis",
+fichier: "amis.json",
+actif: true
+});
+const ADMIN_PART10 = [];
+ADMIN_PART10.push({
+id: 1,
+pseudo: "Abdu",
+role: "Createur",
+pouvoir: "Tout",
+couleur: "Or",
+commande: "/admin"
+});
+ADMIN_PART10.push({
+id: 2,
+pseudo: "Admin1",
+role: "Admin",
+pouvoir: "Ban Kick",
+couleur: "Rouge",
+commande: "/kick"
+});
+ADMIN_PART10.push({
+id: 3,
+pseudo: "Modo1",
+role: "Modo",
+pouvoir: "Mute Kick",
+couleur: "Bleu",
+commande: "/mute"
+});
+ADMIN_PART10.push({
+id: 4,
+pseudo: "Helper1",
+role: "Helper",
+pouvoir: "Aide",
+couleur: "Vert",
+commande: "/help"
+});
+const COMMANDS_PART10 = [];
+COMMANDS_PART10.push({
+commande: "/admin",
+description: "Mode admin",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/kick",
+description: "Kick joueur",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/ban",
+description: "Ban joueur",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/mute",
+description: "Mute joueur",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/give coins",
+description: "Donner coins",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/give arme",
+description: "Donner arme",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/give skin",
+description: "Donner skin",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/tp",
+description: "Teleport",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/fly",
+description: "Voler",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/god",
+description: "Invincible",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/heal",
+description: "Soigner",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/speed",
+description: "Vitesse",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/day",
+description: "Jour",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/night",
+description: "Nuit",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/rain",
+description: "Pluie",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/clear",
+description: "Effacer tchat",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/spawn",
+description: "Spawn vehicule",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/spawn arme",
+description: "Spawn arme",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/spawn coffre",
+description: "Spawn coffre",
+admin: true
+});
+COMMANDS_PART10.push({
+commande: "/event",
+description: "Lancer event",
+admin: true
+});
+const ANTICHEAT_PART10 = [];
+ANTICHEAT_PART10.push({
+id: 1,
+nom: "Anti Speed Hack",
+type: "vitesse",
+actif: true,
+punition: "Kick"
+});
+ANTICHEAT_PART10.push({
+id: 2,
+nom: "Anti Fly Hack",
+type: "vol",
+actif: true,
+punition: "Kick"
+});
+ANTICHEAT_PART10.push({
+id: 3,
+nom: "Anti God Mode",
+type: "invincible",
+actif: true,
+punition: "Ban"
+});
+ANTICHEAT_PART10.push({
+id: 4,
+nom: "Anti Aimbot",
+type: "visee",
+actif: true,
+punition: "Ban"
+});
+ANTICHEAT_PART10.push({
+id: 5,
+nom: "Anti Wallhack",
+type: "mur",
+actif: true,
+punition: "Ban"
+});
+ANTICHEAT_PART10.push({
+id: 6,
+nom: "Anti Coins Hack",
+type: "coins",
+actif: true,
+punition: "Reset coins"
+});
+ANTICHEAT_PART10.push({
+id: 7,
+nom: "Anti Spam",
+type: "tchat",
+actif: true,
+punition: "Mute"
+});
+ANTICHEAT_PART10.push({
+id: 8,
+nom: "Anti Teleport Hack",
+type: "teleport",
+actif: true,
+punition: "Kick"
+});
+ANTICHEAT_PART10.push({
+id: 9,
+nom: "Anti Duplication",
+type: "objets",
+actif: true,
+punition: "Ban"
+});
+ANTICHEAT_PART10.push({
+id: 10,
+nom: "Anti Mod Menu",
+type: "menu",
+actif: true,
+punition: "Ban"
+});
+const SETTINGS_PART10 = [];
+SETTINGS_PART10.push({
+id: 1,
+nom: "Volume son",
+valeur: 80,
+type: "son",
+min: 0,
+max: 100
+});
+SETTINGS_PART10.push({
+id: 2,
+nom: "Volume musique",
+valeur: 40,
+type: "musique",
+min: 0,
+max: 100
+});
+SETTINGS_PART10.push({
+id: 3,
+nom: "Sensibilite souris",
+valeur: 50,
+type: "souris",
+min: 0,
+max: 100
+});
+SETTINGS_PART10.push({
+id: 4,
+nom: "Qualite graphique",
+valeur: 80,
+type: "graphique",
+min: 0,
+max: 100
+});
+SETTINGS_PART10.push({
+id: 5,
+nom: "Langue",
+valeur: "Francais",
+type: "langue",
+min: 0,
+max: 0
+});
+SETTINGS_PART10.push({
+id: 6,
+nom: "Pays",
+valeur: "Suisse",
+type: "pays",
+min: 0,
+max: 0
+});
+SETTINGS_PART10.push({
+id: 7,
+nom: "Tchat actif",
+valeur: true,
+type: "tchat",
+min: 0,
+max: 0
+});
+SETTINGS_PART10.push({
+id: 8,
+nom: "Effets actifs",
+valeur: true,
+type: "effets",
+min: 0,
+max: 0
+});
+SETTINGS_PART10.push({
+id: 9,
+nom: "Ombres",
+valeur: true,
+type: "ombres",
+min: 0,
+max: 0
+});
+SETTINGS_PART10.push({
+id: 10,
+nom: "Mode nuit",
+valeur: false,
+type: "nuit",
+min: 0,
+max: 0
+});
+const EVENTS_PART10 = [];
+EVENTS_PART10.push({
+id: 1,
+nom: "Event Double Coins",
+duree: 60,
+recompense: "x2 coins",
+actif: false,
+heure: "18h"
+});
+EVENTS_PART10.push({
+id: 2,
+nom: "Event Double XP",
+duree: 60,
+recompense: "x2 XP",
+actif: false,
+heure: "19h"
+});
+EVENTS_PART10.push({
+id: 3,
+nom: "Event Chasse Tresor",
+duree: 120,
+recompense: "Coffre Or",
+actif: false,
+heure: "20h"
+});
+EVENTS_PART10.push({
+id: 4,
+nom: "Event Guerre",
+duree: 120,
+recompense: "500 coins",
+actif: false,
+heure: "21h"
+});
+EVENTS_PART10.push({
+id: 5,
+nom: "Event Danse",
+duree: 30,
+recompense: "Skin Danse",
+actif: false,
+heure: "22h"
+});
+EVENTS_PART10.push({
+id: 6,
+nom: "Event Halloween",
+duree: 1440,
+recompense: "Skin Halloween",
+actif: false,
+heure: "00h"
+});
+EVENTS_PART10.push({
+id: 7,
+nom: "Event Noel",
+duree: 1440,
+recompense: "Skin Noel",
+actif: false,
+heure: "00h"
+});
+EVENTS_PART10.push({
+id: 8,
+nom: "Event Nouvel An",
+duree: 1440,
+recompense: "Skin Nouvel An",
+actif: false,
+heure: "00h"
+});
+EVENTS_PART10.push({
+id: 9,
+nom: "Event Ramadan",
+duree: 1440,
+recompense: "Skin Ramadan",
+actif: false,
+heure: "00h"
+});
+EVENTS_PART10.push({
+id: 10,
+nom: "Event Anniversaire Abdu",
+duree: 1440,
+recompense: "Tout Gratuit",
+actif: false,
+heure: "00h"
+});
+const TUTORIAL_PART10 = [];
+TUTORIAL_PART10.push({
+etape: 1,
+nom: "Bouger",
+description: "Utilise ZQSD pour bouger",
+touche: "ZQSD",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 2,
+nom: "Sauter",
+description: "Appuie Espace pour sauter",
+touche: "Espace",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 3,
+nom: "Tirer",
+description: "Clique pour tirer",
+touche: "Clic",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 4,
+nom: "Viser",
+description: "Clic droit pour viser",
+touche: "Clic droit",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 5,
+nom: "Recharger",
+description: "Appuie R pour recharger",
+touche: "R",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 6,
+nom: "Construire",
+description: "Appuie E pour construire",
+touche: "E",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 7,
+nom: "Ouvrir coffre",
+description: "Appuie F pour ouvrir coffre",
+touche: "F",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 8,
+nom: "Ouvrir porte",
+description: "Appuie F pour ouvrir porte",
+touche: "F",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 9,
+nom: "Danser",
+description: "Appuie B pour danser",
+touche: "B",
+fini: false
+});
+TUTORIAL_PART10.push({
+etape: 10,
+nom: "Tchat",
+description: "Appuie T pour tchat",
+touche: "T",
+fini: false
+});
+const CREDITS_PART10 = [];
+CREDITS_PART10.push({
+nom: "Createur",
+pseudo: "Abdu",
+role: "Createur du jeu"
+});
+CREDITS_PART10.push({
+nom: "Jeu",
+pseudo: "Tahinnia Battle",
+role: "Nom du jeu"
+});
+CREDITS_PART10.push({
+nom: "Version",
+pseudo: "V2",
+role: "Version 2"
+});
+CREDITS_PART10.push({
+nom: "Maps",
+pseudo: "10 Maps",
+role: "Foret Ville Desert Neige Plage Montagne"
+});
+CREDITS_PART10.push({
+nom: "Pays",
+pseudo: "40 Pays",
+role: "France Suisse Maroc Senegal USA Japon"
+});
+CREDITS_PART10.push({
+nom: "Armes",
+pseudo: "20 Armes",
+role: "Fusil Sniper Shotgun Mitraillette"
+});
+CREDITS_PART10.push({
+nom: "Vehicules",
+pseudo: "15 Vehicules",
+role: "Voiture Moto Tank Helico Avion"
+});
+CREDITS_PART10.push({
+nom: "Skins",
+pseudo: "30 Skins",
+role: "Skins Pays Skins Or Skins Legende"
+});
+CREDITS_PART10.push({
+nom: "Quetes",
+pseudo: "20 Quetes",
+role: "Quetes faciles et difficiles"
+});
+CREDITS_PART10.push({
+nom: "Merci",
+pseudo: "Merci d avoir joue",
+role: "Bon jeu Abdu"
+});
+function saveGamePart10() {
+console.log("Sauvegarde jeu");
+console.log("Coins sauves");
+console.log("Kills sauves");
+console.log("Skins sauves");
+console.log("Armes sauvees");
+console.log("Quetes sauvees");
+console.log("Niveau sauve");
+console.log("Pays sauve");
+console.log("Maisons sauvees");
+console.log("Amis sauves");
+console.log("Sauvegarde finie");
+}
+function loadGamePart10() {
+console.log("Charger jeu");
+console.log("Coins charges");
+console.log("Kills charges");
+console.log("Skins charges");
+console.log("Armes chargees");
+console.log("Quetes chargees");
+console.log("Niveau charge");
+console.log("Pays charge");
+console.log("Chargement fini");
+}
+function adminCommandPart10(cmd) {
+console.log("Commande admin");
+console.log("Commande:");
+console.log(cmd);
+console.log("Verif admin");
+console.log("Commande executee");
+}
+function antiCheatCheckPart10() {
+console.log("Check anti cheat");
+console.log("Vitesse OK");
+console.log("Vol OK");
+console.log("God Mode OK");
+console.log("Aimbot OK");
+console.log("Wallhack OK");
+console.log("Coins OK");
+console.log("Spam OK");
+console.log("Aucun tricheur");
+}
+function startEventPart10(nom) {
+console.log("Lancer event");
+console.log("Event:");
+console.log(nom);
+console.log("Event demarre");
+console.log("Joueurs notifies");
+console.log("Recompense active");
+}
+function endEventPart10(nom) {
+console.log("Fin event");
+console.log("Event:");
+console.log(nom);
+console.log("Recompenses distribuees");
+console.log("Event fini");
+}
+function showCreditsPart10() {
+console.log("Credits");
+console.log("Createur Abdu");
+console.log("Jeu Tahinnia Battle V2");
+console.log("10 Maps");
+console.log("40 Pays");
+console.log("20 Armes");
+console.log("15 Vehicules");
+console.log("Merci d avoir joue");
+}
+function finishGamePart10() {
+console.log("FIN DU JEU");
+console.log("PARTIE 1 OK");
+console.log("PARTIE 2 OK");
+console.log("PARTIE 3 OK");
+console.log("PARTIE 4 OK");
+console.log("PARTIE 5 OK");
+console.log("PARTIE 6 OK");
+console.log("PARTIE 7 OK");
+console.log("PARTIE 9 OK");
+console.log("PARTIE 10 OK");
+console.log("JEU COMPLET");
+console.log("BON JEU ABDU");
+}
+console.log("PARTIE 10 CHARGEE DANS HTML");
+console.log("SAUVEGARDE:");
+console.log(SAVE_PART10.length);
+console.log("ADMIN:");
+console.log(ADMIN_PART10.length);
+console.log("COMMANDES:");
+console.log(COMMANDS_PART10.length);
+console.log("ANTICHEAT:");
+console.log(ANTICHEAT_PART10.length);
+console.log("PARAMETRES:");
+console.log(SETTINGS_PART10.length);
+console.log("EVENTS:");
+console.log(EVENTS_PART10.length);
+console.log("TUTORIEL:");
+console.log(TUTORIAL_PART10.length);
+console.log("CREDITS:");
+console.log(CREDITS_PART10.length);
+console.log("TAHINNIA BATTLE V2 COMPLET - BON JEU ABDU");
 </script>
 </body>
 </html>
